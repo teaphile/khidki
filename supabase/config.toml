@@ -1,0 +1,24 @@
+project_id = "melosaath"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 16
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+enable_signup = true
+
+[storage]
+enabled = true
+file_size_limit = "15MiB"
+
+[realtime]
+enabled = true
