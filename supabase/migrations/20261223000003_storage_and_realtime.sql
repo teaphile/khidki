@@ -1,5 +1,5 @@
 -- ============================================================================
--- MeloSaath Migration 003: Atomic RPCs, Private Storage Buckets & Realtime
+-- KHIDKI Migration 003: Atomic RPCs, Private Storage Buckets & Realtime
 -- ============================================================================
 
 -- ============================================================================
@@ -105,7 +105,7 @@ begin
 end;
 $$;
 
--- Create SAATHWAVE music room + linked room chat conversation atomically
+-- Create music room + linked room chat conversation atomically
 create or replace function public.create_music_room(
   room_title text,
   room_description text default '',
@@ -155,7 +155,7 @@ begin
 end;
 $$;
 
--- Join a SAATHWAVE room using its invite code (also joins its chat conversation)
+-- Join a music room using its invite code (also joins its chat conversation)
 create or replace function public.join_music_room_by_code(code_input text)
 returns uuid
 language plpgsql
@@ -219,7 +219,7 @@ begin
     values (least(req.sender_id, req.receiver_id), greatest(req.sender_id, req.receiver_id))
     on conflict do nothing;
     insert into public.notifications (recipient_id, actor_id, kind, title, body, link_path)
-    values (req.sender_id, me, 'friend_accepted', 'Friend request accepted', 'You are now connected on MeloSaath.', '/friends');
+    values (req.sender_id, me, 'friend_accepted', 'Friend request accepted', 'You are now connected on KHIDKI.', '/friends');
   else
     update public.friend_requests set status = 'rejected', responded_at = timezone('utc', now()) where id = req_id;
   end if;

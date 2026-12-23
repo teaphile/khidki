@@ -135,7 +135,7 @@ export type MessageType =
 export type DeliveryStatus = "queued" | "sending" | "sent" | "delivered" | "read" | "failed";
 
 export interface EncryptionEnvelopeMeta {
-  protocol: "melosaath-exp-ecdh-p256-v1";
+  protocol: "khidki-exp-ecdh-p256-v1";
   iv_b64: string;
   sender_device_id: string;
   key_id: string;

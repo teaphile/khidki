@@ -1,8 +1,5 @@
 /**
- * SAATHWAVE — Pure, Deterministic Music Synchronization Engine
- *
- * Uses a state-based architecture instead of high-frequency position streaming:
- * only discrete transitions (play, pause, seek, track change) are broadcast.
+ * Music playback synchronization helpers (state-based, deterministic).
  */
 
 import type { MusicQueueItem, MusicRoom, RepeatMode } from "./types";

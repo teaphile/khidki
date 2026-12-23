@@ -1,9 +1,5 @@
 /**
- * MeloSaath Provider-Agnostic Service Contracts
- *
- * All infrastructure communication goes through these interfaces so
- * Supabase/Vercel can be replaced with self-hosted PostgreSQL, custom WebSockets,
- * MinIO/S3, and Node/Rust APIs without rewriting UI or domain logic.
+ * KHIDKI service contracts.
  */
 
 import type {
@@ -84,7 +80,7 @@ export interface StorageService {
 }
 
 export interface EncryptionService {
-  readonly protocolVersion: "melosaath-exp-ecdh-p256-v1";
+  readonly protocolVersion: "khidki-exp-ecdh-p256-v1";
   readonly statusLabel: "experimental";
   ensureDeviceKeys(deviceId: string): Promise<{
     signPublicJwk: JsonWebKey;

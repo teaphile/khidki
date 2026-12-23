@@ -1,8 +1,8 @@
 {
-  "name": "melosaath",
+  "name": "khidki",
   "version": "0.1.0",
   "private": true,
-  "description": "MeloSaath — Conversations that sound better together. Privacy-first real-time messaging and SAATHWAVE synchronized music listening.",
+  "description": "KHIDKI — private messaging and shared listening rooms.",
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0 --port 3000",
     "build": "next build",

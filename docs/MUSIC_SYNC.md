@@ -1,7 +1,7 @@
-# SAATHWAVE — Real-Time Music Synchronization Architecture
+# Listening Rooms — Real-Time Music Synchronization Architecture
 
 ## Design Principle
-MeloSaath avoids continuous 1 Hz audio position streaming because it wastes Realtime quotas and causes audible stutters on mobile connections.
+KHIDKI avoids continuous 1 Hz audio position streaming because it wastes Realtime quotas and causes audible stutters on mobile connections.
 
 Instead, every room uses **state-based synchronization** (`src/core/music-sync.ts`):
 

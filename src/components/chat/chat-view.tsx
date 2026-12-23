@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowLeft,
   BarChart2,
   Bookmark,
   Check,
@@ -68,10 +69,11 @@ interface ChatViewProps {
   peerName?: string;
   peerAvatar?: string | null;
   compact?: boolean;
+  onBack?: () => void;
   onStartCall?: (type: "audio" | "video") => void;
 }
 
-export function ChatView({ conversation, peerName, peerAvatar, compact = false, onStartCall }: ChatViewProps) {
+export function ChatView({ conversation, peerName, peerAvatar, compact = false, onBack, onStartCall }: ChatViewProps) {
   const userId = useAppStore((s) => s.userId);
   const profile = useAppStore((s) => s.profile);
   const isOnline = useAppStore((s) => s.isOnline);
@@ -454,7 +456,7 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
       return;
     }
     if (file.size > MAX_FILE_LIMITS.attachment) {
-      setNotice(`File exceeds the ${formatBytes(MAX_FILE_LIMITS.attachment)} free-tier attachment limit.`);
+      setNotice(`Max file size: ${formatBytes(MAX_FILE_LIMITS.attachment)}.`);
       return;
     }
 
@@ -603,8 +605,19 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--bg-canvas)]">
         {/* Conversation Header */}
         {!compact && (
-          <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4">
-            <div className="flex min-w-0 items-center gap-3">
+          <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 sm:px-4">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+              {onBack && (
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="shrink-0 md:hidden"
+                  onClick={onBack}
+                  aria-label="Back to messages"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                </Button>
+              )}
               <Avatar
                 name={displayTitle}
                 seed={conversation.id}
@@ -613,11 +626,11 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
                 online={conversation.kind === "direct" ? onlineUsers.length > 1 : undefined}
               />
               <div className="min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex min-w-0 items-center gap-1.5">
                   <h2 className="truncate text-sm font-semibold text-[var(--text-primary)]">{displayTitle}</h2>
                   {conversation.is_e2ee_experimental && (
-                    <Badge variant="warning" className="text-[10px] py-0">
-                      <Lock className="h-2.5 w-2.5" /> Exp. E2EE
+                    <Badge variant="warning" className="hidden shrink-0 py-0 text-[10px] sm:inline-flex">
+                      <Lock className="h-2.5 w-2.5" /> E2EE (beta)
                     </Badge>
                   )}
                 </div>
@@ -628,26 +641,26 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
                       ? onlineUsers.length > 1
                         ? "Online"
                         : "Offline"
-                      : `${members.length} members · ${onlineUsers.length} active`}
+                      : `${members.length} members`}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
               {onStartCall && conversation.kind === "direct" && (
                 <>
-                  <Button size="icon" variant="ghost" onClick={() => onStartCall("audio")} title="Audio call (P2P STUN)">
+                  <Button size="icon" variant="ghost" onClick={() => onStartCall("audio")} title="Audio call">
                     <Phone className="h-4 w-4" />
                   </Button>
-                  <Button size="icon" variant="ghost" onClick={() => onStartCall("video")} title="Video call (P2P STUN)">
+                  <Button size="icon" variant="ghost" onClick={() => onStartCall("video")} title="Video call">
                     <Video className="h-4 w-4" />
                   </Button>
                 </>
               )}
-              <Button size="icon" variant="ghost" onClick={() => setSearchOpen((v) => !v)} title="Search messages">
+              <Button size="icon" variant="ghost" onClick={() => setSearchOpen((v) => !v)} title="Search">
                 <Search className="h-4 w-4" />
               </Button>
-              <Button size="icon" variant="ghost" onClick={() => setInspectorOpen((v) => !v)} title="Conversation details">
+              <Button size="icon" variant="ghost" className="hidden xl:inline-flex" onClick={() => setInspectorOpen((v) => !v)} title="Details">
                 <Info className="h-4 w-4" />
               </Button>
             </div>
@@ -726,12 +739,12 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
                     />
                   )}
 
-                  <div className={cn("relative max-w-[78%] sm:max-w-[68%]", mine && "items-end flex flex-col")}>
+                  <div className={cn("relative min-w-0 max-w-[85%] sm:max-w-[72%] lg:max-w-[65%]", mine && "flex flex-col items-end")}>
                     {/* Quick hover actions */}
                     {!deleted && (
                       <div
                         className={cn(
-                          "absolute -top-6 z-10 hidden items-center gap-0.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1 py-0.5 shadow-sm group-hover:flex",
+                          "absolute -top-6 z-10 hidden max-w-[calc(100vw-4rem)] items-center gap-0.5 overflow-x-auto rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-1 py-0.5 shadow-sm group-hover:flex",
                           mine ? "right-0" : "left-0"
                         )}
                       >
@@ -821,16 +834,16 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
                           Encrypted message (device key required to decrypt locally)
                         </span>
                       ) : msg.message_type === "poll" && msg.metadata?.poll ? (
-                        <div className="min-w-[210px] space-y-2">
+                        <div className="w-full min-w-0 max-w-[260px] space-y-2">
                           <div className="flex items-center gap-1.5 text-xs font-semibold">
-                            <BarChart2 className="h-3.5 w-3.5 text-[var(--accent)]" />
-                            {msg.metadata.poll.question}
+                            <BarChart2 className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+                            <span className="wrap-anywhere">{msg.metadata.poll.question}</span>
                           </div>
                           <div className="space-y-1.5">
                             {msg.metadata.poll.options.map((opt) => (
                               <div
                                 key={opt.id}
-                                className="rounded-lg border border-[var(--border-subtle)] bg-black/20 px-3 py-1.5 text-xs"
+                                className="wrap-anywhere rounded-lg border border-[var(--border-subtle)] bg-black/20 px-3 py-1.5 text-xs"
                               >
                                 {opt.label}
                               </div>
@@ -843,21 +856,21 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
                             const url = signedUrls[att.id];
                             if (att.bucket === "voice-notes") {
                               return (
-                                <div key={att.id} className="mb-1.5 min-w-[220px] space-y-1">
+                                <div key={att.id} className="mb-1.5 w-full min-w-0 max-w-[260px] space-y-1">
                                   <div className="flex items-center gap-2">
-                                    <Mic className="h-3.5 w-3.5 text-[var(--accent)]" />
+                                    <Mic className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
                                     <span className="text-[11px] text-[var(--text-secondary)]">
-                                      Voice note · {formatDurationMs(att.duration_ms ?? 0)}
+                                      Voice · {formatDurationMs(att.duration_ms ?? 0)}
                                     </span>
                                   </div>
-                                  {url && <audio src={url} controls className="h-8 w-full" />}
+                                  {url && <audio src={url} controls className="h-8 w-full max-w-full" />}
                                 </div>
                               );
                             }
                             if (att.mime_type.startsWith("image/") && url) {
                               return (
-                                <a key={att.id} href={url} target="_blank" rel="noreferrer" className="block mb-1.5 overflow-hidden rounded-xl">
-                                  <img src={url} alt={att.original_name} className="max-h-64 w-auto rounded-xl object-cover" loading="lazy" />
+                                <a key={att.id} href={url} target="_blank" rel="noreferrer" className="mb-1.5 block overflow-hidden rounded-xl">
+                                  <img src={url} alt={att.original_name} className="max-h-64 h-auto max-w-full rounded-xl object-cover" loading="lazy" />
                                 </a>
                               );
                             }
@@ -867,17 +880,17 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
                                 href={url ?? "#"}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="mb-1.5 flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-black/20 px-3 py-2 text-xs hover:bg-black/30"
+                                className="mb-1.5 flex max-w-full items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-black/20 px-3 py-2 text-xs hover:bg-black/30"
                               >
                                 <FileText className="h-4 w-4 shrink-0 text-[var(--accent)]" />
-                                <span className="truncate">{att.original_name}</span>
+                                <span className="min-w-0 truncate">{att.original_name}</span>
                                 <span className="shrink-0 text-[10px] text-[var(--text-muted)]">
                                   {formatBytes(att.size_bytes)}
                                 </span>
                               </a>
                             );
                           })}
-                          {msg.body && <p className="whitespace-pre-wrap break-words text-[13.5px]">{msg.decrypted_body ?? msg.body}</p>}
+                          {msg.body && <p className="wrap-anywhere whitespace-pre-wrap text-[13.5px]">{msg.decrypted_body ?? msg.body}</p>}
                         </>
                       )}
 
@@ -952,7 +965,7 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
 
           {!canPost ? (
             <div className="py-2 text-center text-xs text-[var(--text-muted)]">
-              Only channel moderators can post in this announcement channel.
+              Moderators only.
             </div>
           ) : recordingVoice ? (
             <VoiceRecorder onSend={handleSendVoice} onCancel={() => setRecordingVoice(false)} />
@@ -965,15 +978,15 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
                 className="hidden"
                 onChange={handleFileSelect}
               />
-              <Button size="icon" variant="ghost" onClick={() => fileInputRef.current?.click()} title="Attach file (max 5 MB)">
+              <Button size="icon" variant="ghost" className="shrink-0" onClick={() => fileInputRef.current?.click()} title="Attach (max 5 MB)">
                 <Paperclip className="h-4 w-4" />
               </Button>
               {!compact && (
-                <Button size="icon" variant="ghost" onClick={() => setPollModalOpen(true)} title="Create poll">
+                <Button size="icon" variant="ghost" className="hidden shrink-0 sm:inline-flex" onClick={() => setPollModalOpen(true)} title="Poll">
                   <BarChart2 className="h-4 w-4" />
                 </Button>
               )}
-              <Button size="icon" variant="ghost" onClick={() => setRecordingVoice(true)} title="Record voice note">
+              <Button size="icon" variant="ghost" className="shrink-0" onClick={() => setRecordingVoice(true)} title="Voice note">
                 <Mic className="h-4 w-4" />
               </Button>
 
@@ -990,13 +1003,14 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
                     void handleSend();
                   }
                 }}
-                placeholder={isOnline ? "Write a message..." : "Offline — will queue safely..."}
-                className="max-h-28 min-h-[38px] flex-1 resize-none rounded-[var(--radius-ui)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 px-3.5 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                placeholder={isOnline ? "Message..." : "Queued offline..."}
+                className="max-h-28 min-h-[38px] min-w-0 flex-1 resize-none rounded-[var(--radius-ui)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none sm:px-3.5"
               />
 
               <Button
                 variant="primary"
                 size="icon"
+                className="shrink-0"
                 disabled={sending || !inputText.trim()}
                 onClick={() => void handleSend()}
                 aria-label="Send message"
@@ -1008,9 +1022,9 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
         </div>
       </div>
 
-      {/* Expandable Right Inspector Panel */}
+      {/* Inspector panel */}
       {inspectorOpen && !compact && (
-        <aside className="hidden w-72 shrink-0 flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:flex">
+        <aside className="hidden w-72 shrink-0 flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] xl:flex">
           <div className="flex h-14 items-center justify-between border-b border-[var(--border-subtle)] px-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
               Details
@@ -1019,22 +1033,22 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
               <X className="h-4 w-4" />
             </button>
           </div>
-          <div className="flex-1 overflow-y-auto p-4 space-y-5">
+          <div className="flex-1 space-y-5 overflow-y-auto p-4">
             <div className="text-center">
               <Avatar name={displayTitle} seed={conversation.id} src={peerAvatar} size="lg" className="mx-auto" />
-              <h4 className="mt-2.5 text-sm font-semibold">{displayTitle}</h4>
-              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{conversation.description || "Private MeloSaath conversation"}</p>
+              <h4 className="mt-2.5 truncate text-sm font-semibold">{displayTitle}</h4>
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{conversation.description || "Private chat"}</p>
             </div>
 
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-3 text-xs">
               <div className="flex items-center gap-2 font-medium text-[var(--text-primary)]">
-                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                {conversation.is_e2ee_experimental ? "Experimental E2EE enabled" : "TLS + RLS protected"}
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                {conversation.is_e2ee_experimental ? "Experimental E2EE" : "RLS protected"}
               </div>
               <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)]">
                 {conversation.is_e2ee_experimental
-                  ? "Client-side AES-256-GCM envelope mode. Double Ratchet forward secrecy is on the roadmap."
-                  : "Messages are access-controlled by PostgreSQL RLS and private channels."}
+                  ? "Local AES-256-GCM mode (no Double Ratchet yet)."
+                  : "Access controlled per member."}
               </p>
             </div>
 
@@ -1083,7 +1097,7 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
       )}
 
       {/* Create Poll Modal */}
-      <Modal open={pollModalOpen} onClose={() => setPollModalOpen(false)} title="Create a poll" description="Collect votes directly inside this conversation.">
+      <Modal open={pollModalOpen} onClose={() => setPollModalOpen(false)} title="New poll">
         <div className="space-y-3">
           <Input placeholder="Ask a question..." value={pollQuestion} onChange={(e) => setPollQuestion(e.target.value)} />
           {pollOptions.map((opt, idx) => (
@@ -1111,7 +1125,7 @@ export function ChatView({ conversation, peerName, peerAvatar, compact = false, 
         open={Boolean(reportTarget)}
         onClose={() => setReportTarget(null)}
         title="Report message"
-        description="Only the selected message excerpt you submit below will be sent to moderators — never your full chat history."
+        description="Only this excerpt is shared with moderators."
       >
         <div className="space-y-3">
           {reportTarget?.body && (

@@ -89,12 +89,27 @@
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
   background: var(--bg-canvas);
   color: var(--text-primary);
   font-size: var(--app-font-size);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 .surface-glass {
@@ -116,12 +131,10 @@ body {
 
 .atmosphere-bg {
   background-image:
-    radial-gradient(640px 420px at 14% 8%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%),
-    radial-gradient(560px 380px at 88% 12%, color-mix(in srgb, var(--accent-secondary) 14%, transparent), transparent 65%),
-    radial-gradient(700px 460px at 50% 96%, color-mix(in srgb, var(--accent-secondary) 8%, transparent), transparent 70%);
+    radial-gradient(640px 420px at 14% 8%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 65%),
+    radial-gradient(560px 380px at 88% 12%, color-mix(in srgb, var(--accent-secondary) 10%, transparent), transparent 65%);
 }
 
-/* Custom slim scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -138,9 +151,9 @@ body {
 }
 
 @keyframes pulseRing {
-  0% { transform: scale(0.95); opacity: 0.7; }
-  50% { transform: scale(1.06); opacity: 0.25; }
-  100% { transform: scale(0.95); opacity: 0.7; }
+  0% { transform: scale(0.95); opacity: 0.65; }
+  50% { transform: scale(1.06); opacity: 0.22; }
+  100% { transform: scale(0.95); opacity: 0.65; }
 }
 
 @keyframes eqBar {
@@ -165,6 +178,19 @@ body {
 
 .animate-float-up {
   animation: floatUp 2.6s ease-out forwards;
+}
+
+/* Prevent horizontal overflow on long unbroken strings */
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Keep landscape phones compact and usable */
+@media (max-height: 520px) {
+  .short-compact-bar {
+    height: 2.75rem !important;
+  }
 }
 
 [data-reduced-motion="true"] *,

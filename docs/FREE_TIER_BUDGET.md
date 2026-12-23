@@ -1,10 +1,10 @@
-# MeloSaath — Free-Tier Quota & Budget Plan
+# KHIDKI — Free-Tier Quota & Budget Plan
 
-MeloSaath is engineered to run comfortably within **Supabase Free** and **Vercel Hobby** constraints without surprise bills or dedicated servers.
+KHIDKI is engineered to run comfortably within **Supabase Free** and **Vercel Hobby** constraints without surprise bills or dedicated servers.
 
 ## 1. Platform Limits (Reference Planning Budget)
 
-| Resource | Free-Tier Constraint | MeloSaath Engineering Limit / Guardrail |
+| Resource | Free-Tier Constraint | KHIDKI Engineering Limit / Guardrail |
 |---|---|---|
 | Supabase PostgreSQL | 500 MB DB storage | Slim normalized rows, short text caps, cursor pagination (30–50 msgs/page), periodic pruning of expired `stories` & old `music_room_events` |
 | Supabase Storage | 1 GB total, 50 MB max single file | **Enforced caps:** 5 MB attachments, 3 MB voice notes, 8 MB authorized audio tracks (≤ 8 min), 5 MB images/avatars, 10 MB short video stories; 50 MB default per-user storage quota |

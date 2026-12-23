@@ -45,7 +45,6 @@ export function MiniPlayer() {
   const resetPlayer = usePlayerStore((s) => s.resetPlayer);
   const visualizerStyle = useAppStore((s) => s.settings.visualizer_style);
 
-  // Resolve track audio URL whenever currentTrack or local file map changes
   useEffect(() => {
     let active = true;
     if (!currentTrack) {
@@ -61,7 +60,6 @@ export function MiniPlayer() {
     };
   }, [currentTrack, localFiles, setResolvedAudio]);
 
-  // Apply volume & mute
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = muted ? 0 : volume;
@@ -69,7 +67,6 @@ export function MiniPlayer() {
     }
   }, [volume, muted]);
 
-  // Sync HTMLAudioElement playback & drift correction with active room snapshot
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !resolvedAudioUrl) return;
@@ -83,7 +80,7 @@ export function MiniPlayer() {
         try {
           audio.currentTime = expected / 1000;
         } catch {
-          // Audio element metadata not yet ready
+          // metadata pending
         }
       }
     }
@@ -98,7 +95,6 @@ export function MiniPlayer() {
     }
   }, [activeRoom, clockOffsetMs, currentTrack, durationMs, isPlaying, resolvedAudioUrl, setPlayback]);
 
-  // Only render bottom bar when a room or track is loaded
   if (!currentTrack && !activeRoom) return null;
 
   const progress = durationMs > 0 ? Math.min(100, (positionMs / durationMs) * 100) : 0;
@@ -122,11 +118,11 @@ export function MiniPlayer() {
       />
 
       {visualizerExpanded && (
-        <div className="flex h-16 items-end justify-center gap-1.5 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 px-6 pb-2">
-          {Array.from({ length: visualizerStyle === "minimal" ? 12 : 28 }).map((_, i) => (
+        <div className="flex h-12 items-end justify-center gap-1 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 px-4 pb-2 sm:h-14 sm:gap-1.5">
+          {Array.from({ length: visualizerStyle === "minimal" ? 12 : 24 }).map((_, i) => (
             <div
               key={i}
-              className="w-1.5 rounded-full accent-gradient transition-all"
+              className="w-1 rounded-full accent-gradient transition-all sm:w-1.5"
               style={{
                 height: isPlaying ? `${22 + ((i * 37) % 72)}%` : "18%",
                 animation: isPlaying ? `eqBar ${0.7 + (i % 5) * 0.16}s ease-in-out infinite` : "none",
@@ -138,22 +134,21 @@ export function MiniPlayer() {
         </div>
       )}
 
-      <div className="flex h-16 items-center justify-between gap-3 px-3 sm:px-5">
-        {/* Track & Room Info */}
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl accent-gradient text-white shadow-sm">
-            <Disc3 className={`h-5 w-5 ${isPlaying ? "animate-spin" : ""}`} style={{ animationDuration: "6s" }} />
+      <div className="short-compact-bar flex h-14 items-center justify-between gap-2 px-3 sm:h-16 sm:gap-3 sm:px-5">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:max-w-[38%]">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl accent-gradient text-white shadow-sm sm:h-10 sm:w-10">
+            <Disc3 className={`h-4 w-4 sm:h-5 sm:w-5 ${isPlaying ? "animate-spin" : ""}`} style={{ animationDuration: "6s" }} />
           </div>
           <div className="min-w-0">
             <div className="truncate text-xs font-semibold text-[var(--text-primary)]">
-              {currentTrack?.title ?? "No track playing"}
+              {currentTrack?.title ?? "Nothing playing"}
             </div>
-            <div className="flex items-center gap-2 truncate text-[11px] text-[var(--text-secondary)]">
-              <span className="truncate">{currentTrack?.artist ?? activeRoom?.title ?? "SAATHWAVE"}</span>
+            <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
+              <span className="truncate">{currentTrack?.artist ?? activeRoom?.title ?? "Room"}</span>
               {activeRoom && (
                 <Link
                   href={`/rooms/${activeRoom.id}`}
-                  className="shrink-0 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent)] hover:underline"
+                  className="hidden shrink-0 rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--accent)] hover:underline sm:inline"
                 >
                   {activeRoom.title}
                 </Link>
@@ -162,23 +157,20 @@ export function MiniPlayer() {
           </div>
         </div>
 
-        {/* Center Playback Controls */}
-        <div className="hidden max-w-md flex-1 flex-col items-center gap-1 sm:flex">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                if (!resolvedAudioUrl) return;
-                setPlayback({ isPlaying: !isPlaying, autoplayBlocked: false });
-              }}
-              aria-label={isPlaying ? "Pause" : "Play"}
-              className="flex h-8 w-8 items-center justify-center rounded-full accent-gradient text-white hover:brightness-110 transition-all cursor-pointer"
-            >
-              {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 ml-0.5" />}
-            </button>
-          </div>
+        <div className="hidden min-w-0 max-w-md flex-1 flex-col items-center gap-1 sm:flex">
+          <button
+            type="button"
+            onClick={() => {
+              if (!resolvedAudioUrl) return;
+              setPlayback({ isPlaying: !isPlaying, autoplayBlocked: false });
+            }}
+            aria-label={isPlaying ? "Pause" : "Play"}
+            className="flex h-8 w-8 items-center justify-center rounded-full accent-gradient text-white hover:brightness-110 transition-all cursor-pointer"
+          >
+            {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="ml-0.5 h-3.5 w-3.5" />}
+          </button>
           <div className="flex w-full items-center gap-2 text-[10px] font-mono text-[var(--text-muted)]">
-            <span>{formatDurationMs(positionMs)}</span>
+            <span className="shrink-0">{formatDurationMs(positionMs)}</span>
             <input
               type="range"
               min={0}
@@ -189,33 +181,33 @@ export function MiniPlayer() {
                 setPlayback({ positionMs: next });
                 if (audioRef.current) audioRef.current.currentTime = next / 1000;
               }}
-              className="h-1 flex-1 accent-[var(--accent)] cursor-pointer"
+              className="h-1 min-w-0 flex-1 accent-[var(--accent)] cursor-pointer"
               aria-label="Seek track"
             />
-            <span>{formatDurationMs(durationMs)}</span>
+            <span className="shrink-0">{formatDurationMs(durationMs)}</span>
           </div>
           {(autoplayBlocked || audioError) && (
-            <p className="truncate text-[10px] text-amber-400">
-              {autoplayBlocked ? "Click play to unlock browser audio" : audioError}
+            <p className="max-w-full truncate text-[10px] text-amber-400">
+              {autoplayBlocked ? "Tap play to start audio" : audioError}
             </p>
           )}
         </div>
 
-        {/* Right Controls */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={() => setPlayback({ isPlaying: !isPlaying })}
             className="flex h-8 w-8 items-center justify-center rounded-full accent-gradient text-white sm:hidden cursor-pointer"
             aria-label={isPlaying ? "Pause" : "Play"}
           >
-            {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 ml-0.5" />}
+            {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="ml-0.5 h-3.5 w-3.5" />}
           </button>
           <button
             type="button"
             onClick={() => setVisualizerExpanded(!visualizerExpanded)}
-            title="Toggle visualizer"
-            className={`rounded-lg p-2 transition-colors cursor-pointer ${
+            title="Visualizer"
+            aria-label="Toggle visualizer"
+            className={`hidden rounded-lg p-1.5 transition-colors sm:inline-flex cursor-pointer ${
               visualizerExpanded
                 ? "bg-[var(--accent-soft)] text-[var(--accent)]"
                 : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
@@ -226,8 +218,9 @@ export function MiniPlayer() {
           {activeRoom && (
             <Link
               href={`/rooms/${activeRoom.id}`}
-              title="Open room & queue"
-              className="rounded-lg p-2 text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
+              title="Open room"
+              aria-label="Open room"
+              className="rounded-lg p-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
             >
               <ListMusic className="h-4 w-4" />
             </Link>
@@ -258,7 +251,7 @@ export function MiniPlayer() {
           <button
             type="button"
             onClick={resetPlayer}
-            title="Close player"
+            title="Close"
             aria-label="Close player"
             className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] cursor-pointer"
           >
@@ -267,7 +260,6 @@ export function MiniPlayer() {
         </div>
       </div>
 
-      {/* Slim mobile progress line */}
       <div className="h-0.5 w-full bg-[var(--bg-elevated)] sm:hidden">
         <div className="h-full accent-gradient transition-all" style={{ width: `${progress}%` }} />
       </div>

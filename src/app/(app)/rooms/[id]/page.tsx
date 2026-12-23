@@ -94,6 +94,7 @@ export default function MusicRoomDetailPage({ params }: { params: Promise<{ id: 
   const [moments, setMoments] = useState<SongMoment[]>([]);
   const [loading, setLoading] = useState(true);
   const [sideTab, setSideTab] = useState<"chat" | "queue" | "moments">("queue");
+  const [mobileView, setMobileView] = useState<"stage" | "queue" | "moments" | "chat">("stage");
   const [floatingReactions, setFloatingReactions] = useState<Array<{ id: string; emoji: string; left: number }>>([]);
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [sourceMode, setSourceMode] = useState<"external_url" | "authorized_upload" | "local_ref">("external_url");
@@ -320,7 +321,7 @@ export default function MusicRoomDetailPage({ params }: { params: Promise<{ id: 
         if (!selectedFile) throw new Error("Choose an audio file to upload.");
         if (!ALLOWED_AUDIO_MIMES.has(selectedFile.type)) throw new Error("Unsupported audio MIME type.");
         if (selectedFile.size > MAX_FILE_LIMITS.musicUpload) {
-          throw new Error(`Audio exceeds ${formatBytes(MAX_FILE_LIMITS.musicUpload)} free-tier upload cap.`);
+          throw new Error(`Max upload size is ${formatBytes(MAX_FILE_LIMITS.musicUpload)}.`);
         }
         const prepared = await prepareLocalAudioFile(selectedFile);
         sha256Hash = prepared.sha256;
@@ -435,7 +436,7 @@ export default function MusicRoomDetailPage({ params }: { params: Promise<{ id: 
       durationMinutes: mins,
       mood: room.mood,
     });
-    setNotice("Listening Memory saved privately to your profile & SAATHWAVE hub.");
+    setNotice("Session saved.");
   }
 
   function sendLiveReaction(emoji: string) {
@@ -453,7 +454,7 @@ export default function MusicRoomDetailPage({ params }: { params: Promise<{ id: 
   if (loading) {
     return (
       <div className="flex flex-1 items-center justify-center text-xs text-[var(--text-muted)]">
-        Tuning into SAATHWAVE room...
+        Loading room...
       </div>
     );
   }
@@ -497,28 +498,63 @@ export default function MusicRoomDetailPage({ params }: { params: Promise<{ id: 
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
+      {/* Mobile / tablet tab bar */}
+      <div className="grid shrink-0 grid-cols-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:hidden">
+        {(
+          [
+            { id: "stage", label: "Stage", icon: Disc3 },
+            { id: "queue", label: `Queue (${sortedQueue.length})`, icon: ListMusic },
+            { id: "moments", label: `Pins (${moments.length})`, icon: Sparkles },
+            { id: "chat", label: "Chat", icon: MessageSquare },
+          ] as const
+        ).map(({ id, label, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => {
+              setMobileView(id);
+              if (id !== "stage") setSideTab(id);
+            }}
+            className={cn(
+              "flex min-w-0 items-center justify-center gap-1 border-b-2 px-1 py-2.5 text-[11px] font-medium transition-colors cursor-pointer",
+              mobileView === id
+                ? "border-[var(--accent)] text-[var(--accent)]"
+                : "border-transparent text-[var(--text-muted)]"
+            )}
+          >
+            <Icon className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{label}</span>
+          </button>
+        ))}
+      </div>
+
       {/* Main Listening Stage */}
-      <div className="relative flex min-w-0 flex-1 flex-col overflow-y-auto atmosphere-bg p-4 sm:p-6">
+      <div
+        className={cn(
+          "relative min-h-0 min-w-0 flex-1 flex-col overflow-y-auto atmosphere-bg p-4 sm:p-6",
+          mobileView === "stage" ? "flex" : "hidden lg:flex"
+        )}
+      >
         {/* Top bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <Link href="/rooms">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Link href="/rooms" className="shrink-0">
               <Button size="icon" variant="ghost" aria-label="Back to rooms">
                 <ArrowLeft className="h-4 w-4" />
               </Button>
             </Link>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-semibold">{room.title}</h1>
-                <Badge variant="accent">{room.mood}</Badge>
+            <div className="min-w-0">
+              <div className="flex min-w-0 items-center gap-2">
+                <h1 className="truncate text-sm font-semibold sm:text-base">{room.title}</h1>
+                <Badge variant="accent" className="hidden shrink-0 sm:inline-flex">{room.mood}</Badge>
               </div>
-              <p className="text-[11px] text-[var(--text-muted)]">
-                Sync v{room.version} · {onlineIds.length || members.length} listening · Invite:{" "}
+              <p className="truncate text-[11px] text-[var(--text-muted)]">
+                v{room.version} · {onlineIds.length || members.length} in room ·{" "}
                 <button
                   type="button"
                   onClick={() => {
                     navigator.clipboard?.writeText(room.invite_code);
-                    setNotice("Invite code copied!");
+                    setNotice("Code copied.");
                   }}
                   className="inline-flex items-center gap-1 font-mono text-[var(--text-primary)] hover:text-[var(--accent)] cursor-pointer"
                 >
@@ -528,10 +564,10 @@ export default function MusicRoomDetailPage({ params }: { params: Promise<{ id: 
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Button size="sm" variant="outline" onClick={() => void handleSaveMemory()}>
               <BookmarkCheck className="h-3.5 w-3.5" />
-              Save Memory
+              <span className="hidden sm:inline">Save</span>
             </Button>
             <Button size="sm" variant="primary" onClick={() => setAddModalOpen(true)}>
               <Plus className="h-3.5 w-3.5" />
@@ -541,49 +577,47 @@ export default function MusicRoomDetailPage({ params }: { params: Promise<{ id: 
         </div>
 
         {notice && (
-          <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-200">
+          <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
             {notice}
           </div>
         )}
 
-        {/* Shared Pulse & Artwork Stage */}
-        <div className="relative mx-auto my-auto flex w-full max-w-xl flex-col items-center py-8 text-center">
-          {/* Floating Live Reactions */}
+        {/* Artwork Stage */}
+        <div className="relative mx-auto my-auto flex w-full max-w-xl flex-col items-center py-6 text-center sm:py-8">
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             {floatingReactions.map((r) => (
               <span
                 key={r.id}
                 style={{ left: `${r.left}%` }}
-                className="absolute bottom-12 text-2xl animate-float-up"
+                className="animate-float-up absolute bottom-12 text-2xl"
               >
                 {r.emoji}
               </span>
             ))}
           </div>
 
-          {/* Pulsing Ring */}
-          <div className="relative flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
+          <div className="relative flex h-40 w-40 items-center justify-center sm:h-52 sm:w-52 lg:h-60 lg:w-60">
             <div
               className={cn(
                 "absolute inset-0 rounded-full accent-gradient opacity-20 blur-2xl",
                 room.is_playing && "animate-pulse-ring"
               )}
             />
-            <div className="relative flex h-44 w-44 items-center justify-center rounded-3xl border border-white/15 accent-gradient shadow-2xl sm:h-52 sm:w-52">
+            <div className="relative flex h-32 w-32 items-center justify-center rounded-3xl border border-white/15 accent-gradient shadow-2xl sm:h-44 sm:w-44 lg:h-52 lg:w-52">
               <Disc3
-                className={cn("h-20 w-20 text-white/90", room.is_playing && "animate-spin")}
+                className={cn("h-14 w-14 text-white/90 sm:h-20 sm:w-20", room.is_playing && "animate-spin")}
                 style={{ animationDuration: "9s" }}
               />
             </div>
           </div>
 
-          <h2 className="mt-6 text-xl font-semibold tracking-tight">
-            {room.current_track?.title ?? "Ready to play together"}
+          <h2 className="mt-5 max-w-full truncate px-2 text-lg font-semibold tracking-tight sm:text-xl">
+            {room.current_track?.title ?? "No track loaded"}
           </h2>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+          <p className="mt-1 max-w-full truncate px-2 text-xs text-[var(--text-secondary)]">
             {room.current_track
               ? `${room.current_track.artist} · ${room.current_track.source_type.replace("_", " ")}`
-              : "Add an authorized track, HTTPS audio URL, or local file to start."}
+              : "Add a track to start."}
           </p>
 
           {/* Local File Sync Matcher */}
@@ -703,27 +737,32 @@ export default function MusicRoomDetailPage({ params }: { params: Promise<{ id: 
         </div>
       </div>
 
-      {/* Right Multi-Tab Panel: Queue / Moments / Chat */}
-      <aside className="flex h-[420px] w-full shrink-0 flex-col border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:h-auto lg:w-[370px] lg:border-l lg:border-t-0">
-        <div className="grid grid-cols-3 border-b border-[var(--border-subtle)]">
+      {/* Right Panel: Queue / Moments / Chat */}
+      <aside
+        className={cn(
+          "min-h-0 w-full flex-1 flex-col bg-[var(--bg-surface)] lg:w-[340px] lg:flex-none lg:shrink-0 lg:border-l lg:border-[var(--border-subtle)] xl:w-[380px]",
+          mobileView === "stage" ? "hidden lg:flex" : "flex"
+        )}
+      >
+        <div className="hidden grid-cols-3 border-b border-[var(--border-subtle)] lg:grid">
           {[
             { id: "queue", label: `Queue (${sortedQueue.length})`, icon: ListMusic },
-            { id: "moments", label: `Moments (${moments.length})`, icon: Sparkles },
-            { id: "chat", label: "Room Chat", icon: MessageSquare },
+            { id: "moments", label: `Pins (${moments.length})`, icon: Sparkles },
+            { id: "chat", label: "Chat", icon: MessageSquare },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => setSideTab(id as "chat" | "queue" | "moments")}
               className={cn(
-                "flex items-center justify-center gap-1.5 py-3 text-xs font-medium border-b-2 transition-colors cursor-pointer",
+                "flex min-w-0 items-center justify-center gap-1.5 border-b-2 py-3 text-xs font-medium transition-colors cursor-pointer",
                 sideTab === id
                   ? "border-[var(--accent)] text-[var(--accent)]"
                   : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               )}
             >
-              <Icon className="h-3.5 w-3.5" />
-              {label}
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">{label}</span>
             </button>
           ))}
         </div>
@@ -833,8 +872,8 @@ export default function MusicRoomDetailPage({ params }: { params: Promise<{ id: 
       <Modal
         open={addModalOpen}
         onClose={() => setAddModalOpen(false)}
-        title="Add permitted audio to queue"
-        description="SAATHWAVE never rips YouTube or Spotify streams. Choose a legitimate audio source."
+        title="Add track"
+        description="HTTPS audio URL, upload (max 8 MB), or local file."
       >
         <form onSubmit={handleAddTrack} className="space-y-3.5">
           <div className="grid grid-cols-3 gap-1.5">

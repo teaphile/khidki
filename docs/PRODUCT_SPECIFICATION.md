@@ -1,10 +1,9 @@
-# MeloSaath — Product Specification
+# KHIDKI — Product Specification
 
-**Tagline:** *Conversations that sound better together.*
 
 ## 1. Vision & Identity
 
-MeloSaath is an independent, privacy-conscious, dark-first real-time social messaging and synchronized music platform. Rather than replicating WhatsApp, Telegram, Instagram, Discord, or Spotify as separate apps, MeloSaath unifies private conversations, group/community rooms, ephemeral stories, and **SAATHWAVE** — synchronized shared listening rooms — inside a fast, customizable desktop-grade web & PWA experience.
+KHIDKI combines private chats, group channels, 24-hour stories, and synchronized listening rooms in one web and PWA app.
 
 ### Core Personality
 - **Atmospheric & Minimal:** Deep obsidian-slate surfaces (`#0b0d12` / `#11141c`), warm amber-rose / indigo-violet soundwave accents (user-customizable), crisp hairline borders, restrained glass surfaces, and zero emoji-as-UI-icon clutter (Lucide icons throughout).
@@ -14,20 +13,20 @@ MeloSaath is an independent, privacy-conscious, dark-first real-time social mess
 
 ## 2. Target Users & Workflows
 
-1. **Private Listeners & Close Friends:** 1:1 messaging with delivery/read receipts, replies, reactions, edits, deletes, voice notes, drafts, offline queue, and one-click launch into a private SAATHWAVE listening room.
+1. **Private Listeners & Close Friends:** 1:1 messaging with delivery/read receipts, replies, reactions, edits, deletes, voice notes, drafts, offline queue, and one-click launch into a private Listening Rooms listening room.
 2. **Study / Music Circles & Small Groups:** Group chats with roles, polls, announcements, pinned messages, shared playlists, and Collaborative DJ queues.
 3. **Communities & Interest Hubs:** Public/private communities with text/announcement/thread channels, role-based moderation, rules, and invite management.
-4. **Independent Artists & Creators:** Uploading self-owned/authorized audio tracks (within free-tier quotas) or syncing local audio files with fans/friends using SAATHWAVE without unauthorized redistribution or DRM circumvention.
+4. **Independent Artists & Creators:** Uploading self-owned/authorized audio tracks (within free-tier quotas) or syncing local audio files with fans/friends using Listening Rooms without unauthorized redistribution or DRM circumvention.
 
 ## 3. Feature Scope
 
 ### 3.1 Multi-Panel Application Shell
 - **Desktop:**
-  - Collapsible/orderable left navigation rail: Home, Messages, Friends, Communities, Discover, Stories, SAATHWAVE (Music Rooms), Saved, Settings, plus Admin (role-gated).
+  - Collapsible/orderable left navigation rail: Home, Messages, Friends, Communities, Discover, Stories, Listening Rooms (Music Rooms), Saved, Settings, plus Admin (role-gated).
   - Resizable secondary sidebar: conversation/room list, search, filters, unread badges, pinned/archived tabs, custom folders, online friends.
-  - Main workspace: active conversation, SAATHWAVE room, social feed, community channel, discovery, or settings.
+  - Main workspace: active conversation, listening room, social feed, community channel, discovery, or settings.
   - Expandable right inspector: conversation info, shared media, members, pinned messages, shared playlists, privacy/theme overrides.
-  - Persistent bottom SAATHWAVE mini-player: current track, play/pause/skip, seek bar, active room indicator, queue drawer trigger, expandable Web Audio visualizer.
+  - Persistent bottom Listening Rooms mini-player: current track, play/pause/skip, seek bar, active room indicator, queue drawer trigger, expandable Web Audio visualizer.
 - **Mobile & PWA:**
   - Bottom navigation bar, full-screen conversation and room views, touch-friendly menus, keyboard-aware composer, mobile-friendly player bar/sheet, and installable PWA manifest + service worker shell.
 
@@ -49,7 +48,7 @@ MeloSaath is an independent, privacy-conscious, dark-first real-time social mess
 - Rich attachments: images, PDFs, documents, audio, video, location cards, contact cards, polls & voting.
 - Conversation controls: mute, archive, lock indicator, pin, custom wallpaper/theme, disappearing message timers, folders, block & report.
 
-### 3.4 SAATHWAVE — Shared Music Rooms
+### 3.4 Listening Rooms — Shared Music Rooms
 - Create private / invite-only / public rooms with title, description, invite link, host & DJ roles, ownership transfer, kick/leave/rejoin.
 - State-based synchronization engine:
   - Room state holds `current_track_id`, `position_ms`, `is_playing`, `started_at_ms`, `host_id`, `version`, `updated_at`.
@@ -74,7 +73,7 @@ MeloSaath is an independent, privacy-conscious, dark-first real-time social mess
 ### 3.5 Social, Communities, Calling & Customization
 - **Friends & Profiles:** friend requests, accept/reject/remove, mutuals, online status, customizable profiles with themes, favorite tracks, and social links.
 - **Stories & Moments:** text/image/short-video ephemeral stories (24h expiry), close-friends audience, views, reactions, replies, private storage URLs.
-- **Discover:** privacy-conscious search for users (by username/display name), public communities, public listening rooms, public playlists.
+- **Discover:** search for users (by username/display name), public communities, public rooms, and playlists.
 - **Communities & Channels:** public/private communities, announcement/text/topic channels, roles, rules, invites, join requests, pinned announcements.
 - **Voice & Video Calling:** WebRTC 1:1 audio/video/screen-share module using STUN + Supabase Realtime signaling (best-effort P2P; clearly flags when a TURN relay is needed on symmetric NATs).
 - **Deep Customization:** Dark/Light/System theme, accent presets & custom hex, gradient themes, glass intensity, border radius, bubble shapes, font family & size, density (compact/comfortable/spacious), panel layout, sidebar order, visualizer style, reduced motion — persisted per account in `account_settings` and mirrored locally.

@@ -1,50 +1,48 @@
-# MeloSaath
+# KHIDKI
 
-**Conversations that sound better together.**
+Private real-time messaging and synchronized listening rooms.
 
-MeloSaath is a privacy-conscious, dark-first real-time social messaging and synchronized music listening platform featuring **SAATHWAVE** — shared music rooms built for staying connected without unauthorized media ripping or lock-in.
+Built with Next.js App Router, React, TypeScript, Tailwind CSS, Zustand, TanStack Query, IndexedDB, and Supabase (PostgreSQL, Auth, Realtime, Storage).
 
-## Highlights
-- **Real-Time Messaging Engine:** 1:1 chats, groups, announcement channels, replies, edits, deletes, reactions, polls, voice notes (browser `MediaRecorder` + waveform), private attachments, bookmarks, folders, drafts, and IndexedDB offline queue.
-- **SAATHWAVE Shared Music Rooms:** State-based real-time sync engine (NTP-style clock offset estimation, drift correction, monotonic versioning), Collaborative DJ voting queue, Shared Pulse, Music Moods, Live Reactions, Song Moments, Listening Memories, and three compliant audio source modes (authorized uploads, permitted HTTPS URLs, local SHA-256 synced files).
-- **Social Layer:** Profiles, friends & requests, 24-hour stories (with close-friends audiences), public/private communities & channels, privacy-conscious Discover hub, and notifications.
-- **Security & Privacy First:** PostgreSQL Row Level Security on every table, private Storage buckets with signed URLs, separate server-only `platform_admins` RBAC, security headers (CSP), Zod validation, rate limiting, and an explicitly labeled *Experimental E2EE* Web Crypto adapter (ECDH P-256 + HKDF-SHA256 + AES-256-GCM).
-- **Deep Customization:** Dark/light/system themes, custom accent palettes, glass intensity, radius, bubble styles, fonts, density, visualizer modes, and reduced motion persisted per account.
-- **Calling Module:** Best-effort WebRTC 1:1 audio/video/screen-share using STUN (honestly flagging NAT/TURN limitations).
-- **Free-Tier Ready & VPS Portable:** Engineered for Supabase Free + Vercel Hobby behind clean service contracts (`src/services/contracts.ts`) with included `Dockerfile` & `docker-compose.yml`.
+## What's inside
 
-## Quick Start
+- **Messaging:** 1:1 chats, groups, announcement channels, replies, reactions, edits, deletes, pins, polls, voice notes, drafts, offline queue, cursor pagination.
+- **Listening Rooms:** State-based playback sync (clock offset + drift correction), shared voting queue, live reactions, timestamped pins, saved sessions. Audio sources: private uploads (capped), direct HTTPS audio URLs, or SHA-256-matched local files.
+- **Social:** Profiles, friends, communities/channels, 24h stories, bookmarks, discover, alerts.
+- **Security:** PostgreSQL RLS on all tables, private Storage buckets with signed URLs, server-verified admin routes, rate limiting, and experimental client-side Web Crypto E2EE (ECDH P-256 + HKDF + AES-256-GCM; no Double Ratchet yet).
+- **Customization:** Themes, accent palettes, glass opacity, radius, bubble shape, fonts, density, visualizer style, reduced motion.
+
+## Local setup
 
 ```bash
 npm install
 cp .env.example .env.local
-# Fill NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+# Fill in NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 npm run dev
 ```
 
-Apply database migrations in order from `supabase/migrations/`:
+Apply SQL migrations in order from `supabase/migrations/`:
+
 1. `20261223000001_core_schema.sql`
 2. `20261223000002_rls_and_security.sql`
 3. `20261223000003_storage_and_realtime.sql`
 
-## Verification Commands
+## Checks
 
 ```bash
-npm run typecheck   # TypeScript strict check
-npm run lint        # ESLint
-npm run test        # Unit + security + crypto + RLS tests (Vitest)
-npm run build       # Production Next.js build
+npm run verify   # typecheck, lint, vitest, next build
 ```
 
-## Documentation
-- [Product Specification](docs/PRODUCT_SPECIFICATION.md)
-- [System Architecture](docs/ARCHITECTURE.md)
-- [Threat Model](docs/THREAT_MODEL.md)
-- [Security Controls](docs/SECURITY.md)
-- [Cryptography Decisions (ADR)](docs/CRYPTOGRAPHY_DECISIONS.md)
+## Docs
+
+- [Product Spec](docs/PRODUCT_SPECIFICATION.md)
+- [Architecture](docs/ARCHITECTURE.md)
 - [Database Schema](docs/DATABASE_SCHEMA.md)
-- [SAATHWAVE Music Sync](docs/MUSIC_SYNC.md)
-- [Free-Tier Quota Budget](docs/FREE_TIER_BUDGET.md)
-- [Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md)
-- [Deployment Guide](docs/DEPLOYMENT.md)
-- [Self-Hosting Migration](docs/SELF_HOSTING_MIGRATION.md)
+- [Music Sync](docs/MUSIC_SYNC.md)
+- [Security](docs/SECURITY.md)
+- [Cryptography](docs/CRYPTOGRAPHY_DECISIONS.md)
+- [Threat Model](docs/THREAT_MODEL.md)
+- [Free-Tier Budget](docs/FREE_TIER_BUDGET.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Self-Hosting](docs/SELF_HOSTING_MIGRATION.md)
+- [Roadmap](docs/IMPLEMENTATION_ROADMAP.md)

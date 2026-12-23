@@ -34,16 +34,13 @@ export default function NotificationsPage() {
   }
 
   return (
-    <div className="flex-1 overflow-y-auto atmosphere-bg p-4 sm:p-8">
-      <div className="mx-auto max-w-3xl space-y-6">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Notifications</h1>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">Privacy-preserving alerts omit sensitive message plaintext by default.</p>
-          </div>
+    <div className="flex-1 overflow-y-auto atmosphere-bg p-4 sm:p-6 lg:p-8">
+      <div className="mx-auto w-full max-w-3xl space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Alerts</h1>
           {items.some((n) => !n.is_read) && (
             <Button size="sm" variant="outline" onClick={() => void handleReadAll()}>
-              <CheckCheck className="h-3.5 w-3.5" /> Mark all read
+              <CheckCheck className="h-3.5 w-3.5" /> Read all
             </Button>
           )}
         </div>
@@ -52,7 +49,7 @@ export default function NotificationsPage() {
           <p className="py-10 text-center text-xs text-[var(--text-muted)]">Loading...</p>
         ) : items.length === 0 ? (
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <EmptyState icon={Bell} title="All caught up" description="Friend requests, room invites, mentions, and security alerts appear here." />
+            <EmptyState icon={Bell} title="No alerts" description="You're all caught up." />
           </div>
         ) : (
           <div className="space-y-2">
@@ -68,10 +65,10 @@ export default function NotificationsPage() {
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[var(--text-primary)]">{n.title}</span>
-                  <span className="text-[10px] text-[var(--text-muted)]">{formatConversationTime(n.created_at)}</span>
+                  <span className="truncate text-xs font-semibold text-[var(--text-primary)]">{n.title}</span>
+                  <span className="shrink-0 text-[10px] text-[var(--text-muted)]">{formatConversationTime(n.created_at)}</span>
                 </div>
-                {n.body && <p className="mt-1 text-xs text-[var(--text-secondary)]">{n.body}</p>}
+                {n.body && <p className="wrap-anywhere mt-1 text-xs text-[var(--text-secondary)]">{n.body}</p>}
               </Link>
             ))}
           </div>

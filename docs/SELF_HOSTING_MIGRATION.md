@@ -1,6 +1,6 @@
-# MeloSaath — Future Self-Hosting & VPS Migration Plan
+# KHIDKI — Future Self-Hosting & VPS Migration Plan
 
-MeloSaath is intentionally decoupled from Supabase and Vercel behind `src/services/contracts.ts`.
+KHIDKI is intentionally decoupled from Supabase and Vercel behind `src/services/contracts.ts`.
 
 ## Migration Mapping
 
@@ -24,10 +24,10 @@ docker compose up -d --build
 ## Backup & Restore Procedures
 ```bash
 # Database dump
-pg_dump "$DATABASE_URL" --format=custom --no-owner -f melosaath_$(date +%F).dump
+pg_dump "$DATABASE_URL" --format=custom --no-owner -f khidki_$(date +%F).dump
 
 # Restore
-pg_restore --clean --if-exists --no-owner -d "$DATABASE_URL" melosaath_2026-12-23.dump
+pg_restore --clean --if-exists --no-owner -d "$DATABASE_URL" khidki_2026-12-23.dump
 
 # Object storage mirror (MinIO client)
 mc mirror myminio/music-uploads ./backups/music-uploads

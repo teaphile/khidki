@@ -1,4 +1,4 @@
-# MeloSaath — System Architecture
+# KHIDKI — System Architecture
 
 ## 1. High-Level Architecture
 
@@ -85,7 +85,7 @@ Every Supabase/Vercel dependency is isolated behind `src/services/contracts.ts`:
 ## 4. Key Architectural Decisions
 
 ### 4.1 State-Based Music Synchronization (Not Position Streaming)
-Broadcasting playback time every second wastes Realtime message quotas and degrades on mobile networks. Instead, SAATHWAVE rooms store authoritative state:
+Broadcasting playback time every second wastes Realtime message quotas and degrades on mobile networks. Instead, listening rooms store authoritative state:
 - `current_track_id`, `position_ms`, `is_playing`, `started_at_ms` (server-aligned UTC ms), `version` (monotonic integer), `host_id`.
 - Clients estimate clock offset using lightweight `sync:ping` / `sync:pong` broadcasts (`offset ≈ ((t2 - t1) + (t3 - t4)) / 2`).
 - Target playback position while playing is computed locally: `position_ms + (serverNow - started_at_ms)`.
@@ -94,7 +94,7 @@ Broadcasting playback time every second wastes Realtime message quotas and degra
 
 ### 4.2 Ephemeral vs Durable Events
 - **Durable (PostgreSQL + RLS):** messages, receipts, reactions, room queue, song moments, listening sessions, friendships, stories, settings, audit logs.
-- **Ephemeral (Realtime Broadcast/Presence):** typing indicators, online presence, live song reactions, SAATHWAVE `sync:ping`/`sync:pong`, WebRTC SDP/ICE signaling.
+- **Ephemeral (Realtime Broadcast/Presence):** typing indicators, online presence, live song reactions, Listening Rooms `sync:ping`/`sync:pong`, WebRTC SDP/ICE signaling.
 
 ### 4.3 Security Boundaries
 - PostgreSQL Row Level Security is enabled on every application table with explicit `SELECT`, `INSERT`, `UPDATE`, `DELETE` policies.
@@ -103,7 +103,7 @@ Broadcasting playback time every second wastes Realtime message quotas and degra
 
 ### 4.4 Offline-First & Idempotency
 - Every outgoing message carries a client-generated UUID (`client_message_id`) enforced by a unique index per conversation to prevent duplicate rows across retries.
-- Drafts and unsent messages are stored in IndexedDB (`melosaath-offline`).
+- Drafts and unsent messages are stored in IndexedDB (`khidki-offline`).
 - UI explicitly distinguishes `queued` (offline), `sending`, `sent`, `delivered`, `read`, and `failed` with manual retry and rollback support.
 - No fake optimistic delivery confirmation when offline.
 
