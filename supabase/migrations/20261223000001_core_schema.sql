@@ -1,5 +1,5 @@
 -- ============================================================================
--- MeloSaath Migration 001: Core Normalized PostgreSQL Schema
+-- KHIDKI Migration 001: Core Schema
 -- Standard PostgreSQL + Supabase Auth (auth.users) foreign keys.
 -- Designed for future migration to self-hosted PostgreSQL with minimal change.
 -- ============================================================================
@@ -126,7 +126,7 @@ create index if not exists idx_user_devices_user on public.user_devices (user_id
 create table if not exists public.device_key_bundles (
   device_id uuid primary key references public.user_devices(id) on delete cascade,
   user_id uuid not null references public.profiles(id) on delete cascade,
-  protocol_version text not null default 'melosaath-exp-ecdh-p256-v1',
+  protocol_version text not null default 'khidki-exp-ecdh-p256-v1',
   identity_sign_public_jwk jsonb not null,
   ecdh_public_jwk jsonb not null,
   safety_fingerprint text not null,
@@ -487,7 +487,7 @@ create table if not exists public.close_friends (
 );
 
 -- ============================================================================
--- 6. SAATHWAVE — SHARED MUSIC ROOMS, TRACKS, QUEUE, MOMENTS & MEMORIES
+-- 6. MUSIC ROOMS, TRACKS, QUEUE, MOMENTS & MEMORIES
 -- ============================================================================
 
 create table if not exists public.music_tracks (

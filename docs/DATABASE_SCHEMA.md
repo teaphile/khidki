@@ -1,4 +1,4 @@
-# MeloSaath — Database Schema Reference
+# KHIDKI — Database Schema Reference
 
 Migrations live under `supabase/migrations/` and are ordered for reproducible PostgreSQL initialization:
 1. `20261223000001_core_schema.sql` — Tables, constraints, composite indexes, `updated_at` and `handle_new_user()` triggers.
@@ -27,7 +27,7 @@ Migrations live under `supabase/migrations/` and are ordered for reproducible Po
 - `communities`, `community_members`, `community_invites`, `community_join_requests`.
 - `stories` (24h expiry), `story_views`, `close_friends`.
 
-### SAATHWAVE Shared Music
+### Listening Rooms Shared Music
 - `music_tracks` — `authorized_upload`, `external_url`, or `local_ref` with SHA-256 hash & license attestation.
 - `playlists`, `playlist_tracks`.
 - `music_rooms` — Authoritative state-based playback sync (`current_track_id`, `position_ms`, `is_playing`, `started_at_ms`, `version`, `host_id`).

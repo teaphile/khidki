@@ -50,7 +50,7 @@ describe("Security verification checks", () => {
   });
 
   it("blocks dangerous URL protocols", () => {
-    expect(isSafeHttpUrl("https://melosaath.app/song.mp3")).toBe(true);
+    expect(isSafeHttpUrl("https://khidki.app/song.mp3")).toBe(true);
     expect(isSafeHttpUrl("http://localhost:3000")).toBe(true);
     expect(isSafeHttpUrl("javascript:alert(1)")).toBe(false);
     expect(isSafeHttpUrl("data:text/html,<script>alert(1)</script>")).toBe(false);

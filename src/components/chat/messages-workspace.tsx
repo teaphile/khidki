@@ -154,7 +154,7 @@ export function MessagesWorkspace({ initialConversationId }: { initialConversati
     <div className="flex min-h-0 flex-1 overflow-hidden">
       <aside
         className={cn(
-          "flex w-full shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-panel)] md:w-80",
+          "flex w-full shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--bg-panel)] md:w-72 lg:w-80 xl:w-[340px]",
           selectedId && "hidden md:flex"
         )}
       >
@@ -216,11 +216,11 @@ export function MessagesWorkspace({ initialConversationId }: { initialConversati
           ) : filtered.length === 0 ? (
             <EmptyState
               icon={Users}
-              title="No conversations here"
-              description="Start a private 1:1 chat or create a group with your friends."
+              title="No chats"
+              description="Start a direct or group chat."
               action={
                 <Button size="sm" variant="primary" onClick={() => setNewChatOpen(true)}>
-                  Start chat
+                  New chat
                 </Button>
               }
             />
@@ -302,17 +302,21 @@ export function MessagesWorkspace({ initialConversationId }: { initialConversati
           <ChatView
             conversation={active.conversation}
             peerName={active.peer?.display_name}
+            onBack={() => {
+              setSelectedId(null);
+              router.push("/messages");
+            }}
             onStartCall={(type) => setCallState({ open: true, type })}
           />
         ) : (
           <div className="flex flex-1 items-center justify-center atmosphere-bg">
             <EmptyState
               icon={MessageSquarePlus}
-              title="Select a conversation"
-              description="Choose an existing chat from the left panel or start a new private or group conversation."
+              title="No chat open"
+              description="Pick a chat or start a new one."
               action={
                 <Button variant="primary" size="sm" onClick={() => setNewChatOpen(true)}>
-                  New conversation
+                  New chat
                 </Button>
               }
             />
@@ -330,10 +334,10 @@ export function MessagesWorkspace({ initialConversationId }: { initialConversati
         />
       )}
 
-      <Modal open={newChatOpen} onClose={() => setNewChatOpen(false)} title="Start a conversation" description="Search real registered accounts by username or display name.">
+      <Modal open={newChatOpen} onClose={() => setNewChatOpen(false)} title="New chat">
         <div className="mb-3 flex gap-1.5">
-          <Button size="sm" variant={newMode === "direct" ? "primary" : "secondary"} onClick={() => setNewMode("direct")}>Direct Message</Button>
-          <Button size="sm" variant={newMode === "group" ? "primary" : "secondary"} onClick={() => setNewMode("group")}>New Group</Button>
+          <Button size="sm" variant={newMode === "direct" ? "primary" : "secondary"} onClick={() => setNewMode("direct")}>Direct</Button>
+          <Button size="sm" variant={newMode === "group" ? "primary" : "secondary"} onClick={() => setNewMode("group")}>Group</Button>
         </div>
 
         {newMode === "group" && (
@@ -342,7 +346,7 @@ export function MessagesWorkspace({ initialConversationId }: { initialConversati
             <Textarea rows={2} placeholder="Description (optional)" value={groupDesc} onChange={(e) => setGroupDesc(e.target.value)} />
             <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
               <input type="checkbox" checked={enableE2ee} onChange={(e) => setEnableE2ee(e.target.checked)} className="accent-[var(--accent)]" />
-              Mark as Experimental E2EE group
+              E2EE (experimental)
             </label>
           </div>
         )}

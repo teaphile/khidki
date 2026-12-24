@@ -49,7 +49,7 @@ export default function StoriesPage() {
       audience,
     });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Add text to post a story.");
+      setError(parsed.error.issues[0]?.message ?? "Write something first.");
       return;
     }
     const created = await createStory({
@@ -65,75 +65,75 @@ export default function StoriesPage() {
   }
 
   return (
-    <div className="flex-1 overflow-y-auto atmosphere-bg p-4 sm:p-8">
-      <div className="mx-auto max-w-5xl space-y-6">
-        <div className="flex items-end justify-between gap-4">
+    <div className="flex-1 overflow-y-auto atmosphere-bg p-4 sm:p-6 lg:p-8">
+      <div className="mx-auto w-full max-w-5xl space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Stories & Moments</h1>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">Ephemeral 24-hour updates restricted by audience & RLS policies.</p>
+            <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Stories</h1>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">Expires in 24h.</p>
           </div>
           <Button variant="primary" size="sm" onClick={() => setOpen(true)}>
-            <Plus className="h-3.5 w-3.5" /> Share story
+            <Plus className="h-3.5 w-3.5" /> New
           </Button>
         </div>
 
         {loading ? (
-          <p className="py-12 text-center text-xs text-[var(--text-muted)]">Loading stories...</p>
+          <p className="py-12 text-center text-xs text-[var(--text-muted)]">Loading...</p>
         ) : stories.length === 0 ? (
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
             <EmptyState
               icon={Sparkles}
-              title="No active stories"
-              description="Post a mood, lyric line, or moment for friends or close friends. Stories expire after 24 hours."
-              action={<Button variant="primary" onClick={() => setOpen(true)}>Share story</Button>}
+              title="No stories"
+              description="Share a short note with friends."
+              action={<Button variant="primary" size="sm" onClick={() => setOpen(true)}>Share</Button>}
             />
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {stories.map((st) => (
               <div
                 key={st.id}
                 style={{ background: st.background_style }}
-                className="flex min-h-[240px] flex-col justify-between rounded-2xl border border-white/10 p-5 text-white shadow-lg"
+                className="flex min-h-[200px] min-w-0 flex-col justify-between rounded-2xl border border-white/10 p-5 text-white shadow-lg"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
                     <Avatar name={st.author?.display_name ?? "User"} seed={st.author_id} size="xs" />
-                    <div>
-                      <div className="text-xs font-semibold">{st.author?.display_name ?? "Listener"}</div>
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-semibold">{st.author?.display_name ?? "User"}</div>
                       <div className="text-[10px] text-white/70">{formatConversationTime(st.created_at)}</div>
                     </div>
                   </div>
-                  <Badge className="bg-black/30 border-white/15 text-white/90">{st.audience.replace("_", " ")}</Badge>
+                  <Badge className="shrink-0 border-white/15 bg-black/30 text-white/90">{st.audience.replace("_", " ")}</Badge>
                 </div>
-                <p className="my-6 text-base font-medium leading-relaxed">{st.caption}</p>
-                <div className="text-[10px] text-white/60">Expires in 24h</div>
+                <p className="wrap-anywhere my-5 text-sm font-medium leading-relaxed sm:text-base">{st.caption}</p>
+                <div className="text-[10px] text-white/60">24h</div>
               </div>
             ))}
           </div>
         )}
       </div>
 
-      <Modal open={open} onClose={() => setOpen(false)} title="Share a story">
+      <Modal open={open} onClose={() => setOpen(false)} title="New story">
         <form onSubmit={handlePost} className="space-y-4">
-          <div style={{ background: bg }} className="rounded-xl p-5 min-h-[140px] flex items-center justify-center text-center text-white">
+          <div style={{ background: bg }} className="flex min-h-[130px] items-center justify-center rounded-xl p-4 text-center text-white">
             <Textarea
               rows={3}
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
-              placeholder="Write a thought, lyric, or listening mood..."
+              placeholder="Write something..."
               className="border-none bg-transparent text-center text-base text-white placeholder:text-white/60 focus:ring-0"
               maxLength={300}
             />
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {STORY_BACKGROUNDS.map((swatch) => (
               <button
                 key={swatch}
                 type="button"
                 onClick={() => setBg(swatch)}
                 style={{ background: swatch }}
-                className={`h-8 w-8 rounded-full cursor-pointer border-2 ${bg === swatch ? "border-white" : "border-transparent"}`}
+                className={`h-8 w-8 rounded-full border-2 cursor-pointer ${bg === swatch ? "border-white" : "border-transparent"}`}
               />
             ))}
           </div>
@@ -142,14 +142,14 @@ export default function StoriesPage() {
             onChange={(e) => setAudience(e.target.value as typeof audience)}
             className="h-10 w-full rounded-[var(--radius-ui)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs"
           >
-            <option value="friends">Friends only</option>
+            <option value="friends">Friends</option>
             <option value="close_friends">Close friends</option>
-            <option value="everyone">Everyone (authenticated)</option>
+            <option value="everyone">Everyone</option>
           </select>
           {error && <p className="text-xs text-red-400">{error}</p>}
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
-            <Button type="submit" variant="primary">Publish story</Button>
+            <Button type="submit" variant="primary">Post</Button>
           </div>
         </form>
       </Modal>

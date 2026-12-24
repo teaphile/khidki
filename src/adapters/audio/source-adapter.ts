@@ -1,12 +1,6 @@
 /**
- * SAATHWAVE Compliant Audio Source Resolver
- *
- * Supports ONLY three legitimate modes:
- *  A. User-authorized private uploads (signed URL from private bucket)
- *  B. External permitted direct HTTPS audio URLs
- *  C. Local media sync (each listener selects their own local authorized copy, verified via SHA-256)
- *
- * Zero YouTube ripping, zero Spotify scraping, zero DRM circumvention.
+ * Audio source resolver supporting private uploads, direct HTTPS URLs,
+ * and SHA-256-matched local files.
  */
 
 import type { MusicTrack } from "@/core/types";

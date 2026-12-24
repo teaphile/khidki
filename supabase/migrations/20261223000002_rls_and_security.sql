@@ -1,5 +1,5 @@
 -- ============================================================================
--- MeloSaath Migration 002: SECURITY DEFINER Helpers & Row Level Security
+-- KHIDKI Migration 002: SECURITY DEFINER Helpers & Row Level Security
 -- RLS is enabled on EVERY exposed application table with explicit policies.
 -- ============================================================================
 
@@ -639,7 +639,7 @@ create policy "story_views_update_own" on public.story_views for update to authe
 create policy "close_friends_own" on public.close_friends for all to authenticated using (owner_id = auth.uid()) with check (owner_id = auth.uid());
 
 -- ============================================================================
--- 8. POLICIES: SAATHWAVE MUSIC TRACKS, PLAYLISTS, ROOMS, QUEUE, MOMENTS
+-- 8. POLICIES: MUSIC TRACKS, PLAYLISTS, ROOMS, QUEUE, MOMENTS
 -- ============================================================================
 
 create policy "music_tracks_select" on public.music_tracks

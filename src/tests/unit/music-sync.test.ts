@@ -13,7 +13,7 @@ import {
 } from "@/core/music-sync";
 import type { MusicQueueItem } from "@/core/types";
 
-describe("SAATHWAVE Music Synchronization Engine", () => {
+describe("Music Sync Engine", () => {
   it("estimates clock offset accurately favoring lowest RTT sample", () => {
     const offset = estimateClockOffsetMs([
       { clientSendMs: 1000, serverReceiveMs: 1600, serverSendMs: 1610, clientReceiveMs: 1210 }, // rtt 200ms, offset +500

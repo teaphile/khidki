@@ -141,15 +141,15 @@ export function VoiceRecorder({ onSend, onCancel }: VoiceRecorderProps) {
   }
 
   return (
-    <div className="flex items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-2">
+    <div className="flex min-w-0 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-2 sm:gap-2.5 sm:px-3">
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
         <Mic className={`h-4 w-4 ${state === "recording" ? "animate-pulse" : ""}`} />
       </div>
 
       {state === "preview" && previewUrl ? (
-        <audio src={previewUrl} controls className="h-8 flex-1" />
+        <audio src={previewUrl} controls className="h-8 min-w-0 flex-1" />
       ) : (
-        <div className="flex min-w-0 flex-1 items-center gap-1 overflow-hidden h-8">
+        <div className="flex h-8 min-w-0 flex-1 items-center gap-1 overflow-hidden">
           {waveform.map((amp, i) => (
             <span
               key={i}

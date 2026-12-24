@@ -1,4 +1,4 @@
-# MeloSaath — Security Architecture & Controls
+# KHIDKI — Security Architecture & Controls
 
 ## 1. Defense-in-Depth Summary
 - **Authentication:** Delegated exclusively to Supabase Auth (never custom password hashing). Supports email verification, password reset, refresh token rotation, optional TOTP MFA, global sign-out, and enumeration-safe error messages.
@@ -14,7 +14,7 @@
 ## 2. Admin Initialization Procedure
 Never assign admin roles from client UI or SQL defaults.
 1. Set a 32+ character random `ADMIN_BOOTSTRAP_TOKEN` in server-only environment variables (Vercel Env / `.env.production`).
-2. Sign in to MeloSaath with your intended owner account.
+2. Sign in to KHIDKI with your intended owner account.
 3. Call `POST /api/admin/bootstrap` with header `x-bootstrap-token: <ADMIN_BOOTSTRAP_TOKEN>`.
 4. The endpoint verifies the token with `crypto.timingSafeEqual`, checks no `owner` admin exists yet, inserts the row into `platform_admins`, and logs the event in `administrative_audit_logs`.
 5. Remove or rotate `ADMIN_BOOTSTRAP_TOKEN` immediately afterward.

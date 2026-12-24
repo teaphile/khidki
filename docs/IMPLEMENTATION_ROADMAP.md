@@ -1,4 +1,4 @@
-# MeloSaath — Implementation Roadmap
+# KHIDKI — Implementation Roadmap
 
 ## Release 1 — Working Foundation (Core Release)
 - [x] Architecture, product spec, threat model, free-tier budget, and roadmap docs.
@@ -18,7 +18,7 @@
 - [x] Privacy controls, blocking, explicit excerpt reporting, data export API, account deletion API.
 - [x] Security headers (CSP), Zod v4 validation (0 high npm vulnerabilities), rate limiter helper, automated secret-exposure & RLS tests.
 
-## Release 3 — SAATHWAVE Shared Music Rooms
+## Release 3 — Listening Rooms Shared Music Rooms
 - [x] Pure, unit-tested sync engine (`src/core/music-sync.ts`): clock offset estimation, drift detection, version-based conflict resolution, collaborative queue sorting, host handover.
 - [x] Three compliant audio source adapters: Authorized Upload (private bucket, ≤ 8 MB), External Permitted HTTPS URL, and Local Media Sync (SHA-256 match verification).
 - [x] Full Music Room UI: artwork stage, Shared Pulse ring, Music Mood selector, live floating reactions, Song Moments, Collaborative DJ queue with voting, Listening Memories summary, integrated room chat.

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2, Loader2, UserPlus } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/adapters/supabase/client";
 import { registerSchema } from "@/core/validation";
-import { MeloSaathLogo } from "@/components/brand/logo";
+import { KhidkiLogo } from "@/components/brand/logo";
 import { ConfigBanner } from "@/components/config-banner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -32,13 +32,13 @@ export default function RegisterPage() {
       displayName,
     });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Please review your registration details.");
+      setError(parsed.error.issues[0]?.message ?? "Check your details.");
       return;
     }
 
     const sb = getSupabaseBrowserClient();
     if (!sb) {
-      setError("Supabase is not configured yet. Set environment variables before registering.");
+      setError("Supabase is not configured.");
       return;
     }
 
@@ -73,65 +73,61 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen atmosphere-bg bg-[var(--bg-canvas)] flex flex-col">
+    <div className="flex min-h-dvh flex-col atmosphere-bg bg-[var(--bg-canvas)]">
       <ConfigBanner />
-      <div className="flex flex-1 items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 p-7 shadow-[var(--shadow-soft)] backdrop-blur-md">
-          <Link href="/" className="inline-block mb-6">
-            <MeloSaathLogo />
+      <div className="safe-bottom flex flex-1 items-center justify-center p-4">
+        <div className="w-full max-w-sm rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/92 p-6 shadow-[var(--shadow-soft)] backdrop-blur-md sm:p-7">
+          <Link href="/" className="mb-6 inline-block">
+            <KhidkiLogo />
           </Link>
 
           {verifiedNotice ? (
-            <div className="py-4 text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400">
-                <CheckCircle2 className="h-6 w-6" />
+            <div className="py-3 text-center">
+              <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/15 text-emerald-400">
+                <CheckCircle2 className="h-5 w-5" />
               </div>
-              <h1 className="text-lg font-semibold text-[var(--text-primary)]">Check your inbox</h1>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                If this email can be registered, we sent a verification link. Confirm your email, then sign in to finish setting up your profile.
+              <h1 className="text-base font-semibold text-[var(--text-primary)]">Check your email</h1>
+              <p className="mt-1.5 text-xs text-[var(--text-secondary)]">
+                Open the verification link, then sign in.
               </p>
-              <Link href="/login" className="mt-6 inline-block">
-                <Button variant="primary">Go to sign in</Button>
+              <Link href="/login" className="mt-5 inline-block">
+                <Button variant="primary">Sign in</Button>
               </Link>
             </div>
           ) : (
             <>
-              <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
-                Create your account
+              <h1 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+                Create account
               </h1>
-              <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                Secured through Supabase Auth — passwords are never stored by app code.
-              </p>
 
-              <form onSubmit={handleSubmit} className="mt-6 space-y-3.5">
+              <form onSubmit={handleSubmit} className="mt-5 space-y-3">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]" htmlFor="reg-display">
-                    Display name
+                  <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]" htmlFor="reg-display">
+                    Name
                   </label>
                   <Input
                     id="reg-display"
-                    placeholder="Aarav Sharma"
+                    placeholder="Your name"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     required
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]" htmlFor="reg-username">
+                  <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]" htmlFor="reg-username">
                     Username
                   </label>
                   <Input
                     id="reg-username"
-                    placeholder="aarav_beats"
+                    placeholder="lowercase_handle"
                     value={username}
                     onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
                     required
                   />
-                  <p className="mt-1 text-[11px] text-[var(--text-muted)]">3–24 chars: lowercase letters, numbers, underscores.</p>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]" htmlFor="reg-email">
-                    Email address
+                  <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]" htmlFor="reg-email">
+                    Email
                   </label>
                   <Input
                     id="reg-email"
@@ -144,14 +140,14 @@ export default function RegisterPage() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]" htmlFor="reg-password">
+                  <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]" htmlFor="reg-password">
                     Password
                   </label>
                   <Input
                     id="reg-password"
                     type="password"
                     autoComplete="new-password"
-                    placeholder="Minimum 8 characters"
+                    placeholder="8+ characters"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -166,12 +162,12 @@ export default function RegisterPage() {
 
                 <Button type="submit" variant="primary" size="lg" className="w-full" disabled={loading}>
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
-                  Create account
+                  Register
                 </Button>
               </form>
 
-              <p className="mt-6 text-center text-xs text-[var(--text-secondary)]">
-                Already have an account?{" "}
+              <p className="mt-5 text-center text-xs text-[var(--text-secondary)]">
+                Have an account?{" "}
                 <Link href="/login" className="font-medium text-[var(--accent)] hover:underline">
                   Sign in
                 </Link>

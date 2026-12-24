@@ -5,22 +5,20 @@ import { useRouter } from "next/navigation";
 import { Loader2, Sparkles } from "lucide-react";
 import { updateMyProfile } from "@/adapters/supabase/repository";
 import { useAppStore } from "@/stores/app-store";
-import { MeloSaathLogo } from "@/components/brand/logo";
+import { KhidkiLogo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 
-const INTEREST_OPTIONS = [
+const TAGS = [
   "Indie",
   "Lo-Fi",
-  "Ghazal & Sufi",
+  "Ghazal",
   "Electronic",
   "Hip-Hop",
   "Classical",
   "Jazz",
   "Podcasts",
-  "Coding",
   "Late Night",
-  "Film Scores",
   "Acoustic",
 ];
 
@@ -53,7 +51,7 @@ export default function OnboardingPage() {
     setError(null);
     try {
       const updated = await updateMyProfile(userId, {
-        display_name: displayName.trim() || profile?.username || "Listener",
+        display_name: displayName.trim() || profile?.username || "User",
         bio: bio.trim(),
         location: location.trim(),
         interests: selectedInterests,
@@ -69,17 +67,14 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen atmosphere-bg bg-[var(--bg-canvas)] flex items-center justify-center p-4">
-      <div className="w-full max-w-lg rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 p-7 shadow-[var(--shadow-soft)]">
-        <MeloSaathLogo className="mb-5" />
-        <h1 className="text-xl font-semibold">Set up your listening identity</h1>
-        <p className="mt-1 text-xs text-[var(--text-secondary)]">
-          Everything here respects your privacy settings and can be changed anytime.
-        </p>
+    <div className="safe-bottom flex min-h-dvh items-center justify-center atmosphere-bg bg-[var(--bg-canvas)] p-4">
+      <div className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/95 p-6 shadow-[var(--shadow-soft)] sm:p-7">
+        <KhidkiLogo className="mb-5" />
+        <h1 className="text-lg font-semibold">Set up profile</h1>
 
-        <form onSubmit={handleComplete} className="mt-6 space-y-4">
+        <form onSubmit={handleComplete} className="mt-5 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">Display name</label>
+            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">Name</label>
             <Input
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
@@ -88,34 +83,32 @@ export default function OnboardingPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">Bio</label>
+            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">Bio</label>
             <Textarea
               rows={2}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              placeholder="A line about you or what keeps you playing..."
+              placeholder="Short bio"
               maxLength={400}
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
-              Location <span className="text-[var(--text-muted)]">(optional, privacy-controlled)</span>
-            </label>
-            <Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="City, Country" />
+            <label className="mb-1 block text-xs font-medium text-[var(--text-secondary)]">Location</label>
+            <Input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="City" />
           </div>
           <div>
             <label className="mb-2 block text-xs font-medium text-[var(--text-secondary)]">
-              Music & vibe tags ({selectedInterests.length}/8)
+              Interests ({selectedInterests.length}/8)
             </label>
-            <div className="flex flex-wrap gap-2">
-              {INTEREST_OPTIONS.map((tag) => {
+            <div className="flex flex-wrap gap-1.5">
+              {TAGS.map((tag) => {
                 const active = selectedInterests.includes(tag);
                 return (
                   <button
                     key={tag}
                     type="button"
                     onClick={() => toggleInterest(tag)}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer border ${
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
                       active
                         ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
                         : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -130,13 +123,13 @@ export default function OnboardingPage() {
 
           {error && <p className="text-xs text-red-400">{error}</p>}
 
-          <div className="flex items-center justify-between pt-2">
+          <div className="flex items-center justify-between gap-2 pt-2">
             <Button variant="ghost" onClick={() => router.push("/home")}>
-              Skip for now
+              Skip
             </Button>
             <Button type="submit" variant="primary" disabled={saving}>
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-              Enter MeloSaath
+              Enter KHIDKI
             </Button>
           </div>
         </form>

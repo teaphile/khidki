@@ -1,7 +1,6 @@
-// MeloSaath minimal PWA Service Worker
-// Caches ONLY static shell assets — never caches auth, API, or private media responses.
+// KHIDKI minimal service worker (static shell only)
 
-const CACHE_NAME = "melosaath-shell-v1";
+const CACHE_NAME = "khidki-shell-v1";
 const STATIC_ASSETS = ["/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {

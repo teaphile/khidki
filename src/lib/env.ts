@@ -57,7 +57,7 @@ export function getPublicEnv(): PublicEnvConfig {
     Number.isFinite(rawMax) && rawMax > 0 ? rawMax : 52_428_800; // 50 MB
 
   return {
-    appName: process.env.NEXT_PUBLIC_APP_NAME ?? "MeloSaath",
+    appName: process.env.NEXT_PUBLIC_APP_NAME ?? "KHIDKI",
     appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
     supabaseUrl,
     supabasePublishableKey,

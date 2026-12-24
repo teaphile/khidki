@@ -52,38 +52,35 @@ export default function DiscoverPage() {
   }, [query, userId]);
 
   return (
-    <div className="flex-1 overflow-y-auto atmosphere-bg p-4 sm:p-8">
-      <div className="mx-auto max-w-5xl space-y-8">
+    <div className="flex-1 overflow-y-auto atmosphere-bg p-4 sm:p-6 lg:p-8">
+      <div className="mx-auto w-full max-w-5xl space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Discover</h1>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Privacy-conscious search across public listeners, SAATHWAVE rooms, and communities.
-          </p>
-          <div className="relative mt-4 max-w-md">
+          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Discover</h1>
+          <div className="relative mt-3 max-w-md">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search people, @usernames, rooms, communities..."
-              className="h-11 w-full rounded-[var(--radius-ui)] border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+              placeholder="Search people, rooms, communities"
+              className="h-10 w-full rounded-[var(--radius-ui)] border border-[var(--border-strong)] bg-[var(--bg-surface)] pl-10 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
             />
           </div>
         </div>
 
         <section>
-          <h2 className="mb-3 text-sm font-semibold">Public Listening Rooms</h2>
+          <h2 className="mb-2.5 text-sm font-semibold">Rooms</h2>
           {rooms.length === 0 ? (
-            <p className="text-xs text-[var(--text-muted)]">No public rooms currently active.</p>
+            <p className="text-xs text-[var(--text-muted)]">None right now.</p>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {rooms.map((rm) => (
-                <Link key={rm.id} href={`/rooms/${rm.id}`} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent)]/50">
-                  <div className="flex items-center justify-between">
-                    <Disc3 className="h-4 w-4 text-[var(--accent)]" />
-                    <Badge variant="accent">{rm.mood}</Badge>
+                <Link key={rm.id} href={`/rooms/${rm.id}`} className="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent)]/50">
+                  <div className="flex items-center justify-between gap-2">
+                    <Disc3 className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                    <Badge variant="accent" className="shrink-0">{rm.mood}</Badge>
                   </div>
-                  <div className="mt-2 text-xs font-semibold">{rm.title}</div>
-                  <div className="text-[11px] text-[var(--text-muted)] truncate">{rm.current_track?.title ?? "Ready to play"}</div>
+                  <div className="mt-2 truncate text-xs font-semibold">{rm.title}</div>
+                  <div className="truncate text-[11px] text-[var(--text-muted)]">{rm.current_track?.title ?? "Idle"}</div>
                 </Link>
               ))}
             </div>
@@ -91,16 +88,16 @@ export default function DiscoverPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-sm font-semibold">Public Communities</h2>
+          <h2 className="mb-2.5 text-sm font-semibold">Communities</h2>
           {communities.length === 0 ? (
-            <p className="text-xs text-[var(--text-muted)]">No public communities found yet.</p>
+            <p className="text-xs text-[var(--text-muted)]">None found.</p>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {communities.map((cm) => (
-                <Link key={cm.id} href={`/communities/${cm.id}`} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent)]/50">
+                <Link key={cm.id} href={`/communities/${cm.id}`} className="min-w-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent)]/50">
                   <Radio className="h-4 w-4 text-[var(--accent-secondary)]" />
-                  <div className="mt-2 text-xs font-semibold">{cm.name}</div>
-                  <div className="text-[11px] text-[var(--text-muted)] line-clamp-1">{cm.description || cm.category}</div>
+                  <div className="mt-2 truncate text-xs font-semibold">{cm.name}</div>
+                  <div className="line-clamp-1 text-[11px] text-[var(--text-muted)]">{cm.description || cm.category}</div>
                 </Link>
               ))}
             </div>
@@ -108,24 +105,24 @@ export default function DiscoverPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-sm font-semibold">People</h2>
+          <h2 className="mb-2.5 text-sm font-semibold">People</h2>
           {users.length === 0 ? (
-            <p className="text-xs text-[var(--text-muted)]">No other registered profiles match this search.</p>
+            <p className="text-xs text-[var(--text-muted)]">No matches.</p>
           ) : (
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {users.map((u) => (
                 <div key={u.id} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5">
-                  <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <Avatar name={u.display_name} seed={u.id} size="md" />
                     <div className="min-w-0">
                       <div className="truncate text-xs font-semibold">{u.display_name}</div>
                       <div className="truncate text-[11px] text-[var(--text-muted)]">@{u.username}</div>
-                      {u.bio && <p className="mt-0.5 truncate text-[11px] text-[var(--text-secondary)]">{u.bio}</p>}
                     </div>
                   </div>
                   <Button
                     size="sm"
                     variant="secondary"
+                    className="shrink-0"
                     onClick={() => void createOrGetDirectConversation(u.id).then((cid) => router.push(`/messages/${cid}`))}
                   >
                     <MessageSquare className="h-3.5 w-3.5" /> Chat

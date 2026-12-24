@@ -1,5 +1,4 @@
-# MeloSaath Self-Hosted VPS Architecture Plan
-# Replace Supabase Free & Vercel Hobby cleanly when ready to scale.
+# KHIDKI Docker Compose
 
 services:
   web:
@@ -22,8 +21,8 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: melosaath
-      POSTGRES_USER: melosaath
+      POSTGRES_DB: khidki
+      POSTGRES_USER: khidki
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_strong_password}
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -36,7 +35,7 @@ services:
     restart: unless-stopped
     command: server /data --console-address ":9001"
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-melosaath_admin}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-khidki_admin}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-change_me_minio_secret}
     volumes:
       - miniodata:/data

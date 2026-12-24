@@ -1,24 +1,16 @@
 /**
- * MeloSaath Experimental E2EE Adapter (Standard Web Crypto API Primitives Only)
+ * Experimental client-side encryption adapter using Web Crypto API
+ * (ECDH P-256, ECDSA P-256, HKDF-SHA256, AES-256-GCM with AAD).
  *
- * IMPORTANT SECURITY HONESTY NOTE:
- * - Uses ONLY standard browser Web Crypto API primitives:
- *   - ECDH (P-256) for key agreement
- *   - ECDSA (P-256) for device identity key fingerprint
- *   - HKDF (SHA-256) for session key derivation
- *   - AES-256-GCM (128-bit auth tag, random 96-bit IV per message) with AAD binding
- * - Private keys are generated locally as non-extractable CryptoKeys and stored in IndexedDB.
- *   They are NEVER serialized or uploaded to PostgreSQL or any server.
- * - Marked explicitly as EXPERIMENTAL because this adapter does NOT yet implement
- *   Signal Double Ratchet or MLS tree ratcheting for per-message forward secrecy
- *   and post-compromise recovery. See docs/CRYPTOGRAPHY_DECISIONS.md.
+ * Private keys stay non-extractable in IndexedDB.
+ * Forward secrecy (Double Ratchet / MLS) is not yet implemented.
  */
 
 import type { EncryptionEnvelopeMeta } from "@/core/types";
 import type { EncryptionService } from "@/services/contracts";
 import { getDeviceKeyRecord, saveDeviceKeyRecord } from "@/adapters/local/offline-store";
 
-const PROTOCOL_VERSION = "melosaath-exp-ecdh-p256-v1" as const;
+const PROTOCOL_VERSION = "khidki-exp-ecdh-p256-v1" as const;
 
 function bytesToBase64(bytes: Uint8Array): string {
   let binary = "";
@@ -159,7 +151,7 @@ export class WebCryptoExperimentalAdapter implements EncryptionService {
       {
         name: "HKDF",
         hash: "SHA-256",
-        salt: canonicalStringToBytes(`melosaath-salt:${params.conversationId}`),
+        salt: canonicalStringToBytes(`khidki-salt:${params.conversationId}`),
         info: canonicalStringToBytes(`${PROTOCOL_VERSION}:message-key`),
       },
       hkdfKey,

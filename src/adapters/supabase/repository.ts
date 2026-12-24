@@ -1,5 +1,5 @@
 /**
- * MeloSaath Supabase Data Adapter
+ * KHIDKI Supabase data adapter
  *
  * Isolates all Supabase SDK queries so migrating to self-hosted PostgreSQL,
  * custom WebSockets, and MinIO/S3 only requires replacing this adapter folder.
@@ -653,7 +653,7 @@ export async function createStory(params: {
 }
 
 // ============================================================================
-// SAATHWAVE — MUSIC ROOMS, TRACKS, QUEUE, MOMENTS & MEMORIES
+// MUSIC ROOMS, TRACKS, QUEUE, MOMENTS & MEMORIES
 // ============================================================================
 
 export async function fetchMusicRooms(): Promise<MusicRoom[]> {
@@ -946,7 +946,7 @@ export async function publishDevicePublicKeys(params: {
     {
       device_id: params.deviceId,
       user_id: params.userId,
-      protocol_version: "melosaath-exp-ecdh-p256-v1",
+      protocol_version: "khidki-exp-ecdh-p256-v1",
       identity_sign_public_jwk: params.signPublicJwk,
       ecdh_public_jwk: params.ecdhPublicJwk,
       safety_fingerprint: params.safetyFingerprint,

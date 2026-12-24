@@ -1,4 +1,4 @@
-# MeloSaath — Deployment Guide (Supabase Free + Vercel Hobby)
+# KHIDKI — Deployment Guide (Supabase Free + Vercel Hobby)
 
 ## 1. Create & Configure Supabase Project
 1. Create a free Supabase project (choose a region close to your users, e.g. `ap-south-1` Mumbai).
@@ -30,5 +30,5 @@
 - [ ] Register two separate email accounts and confirm profile onboarding.
 - [ ] Send real-time 1:1 messages, replies, reactions, and voice notes; refresh and confirm persistence.
 - [ ] Confirm User B cannot read User A's unrelated private conversation.
-- [ ] Create a SAATHWAVE room, share invite code, join from second browser context, test play/pause/seek/queue sync.
+- [ ] Create a listening room, share invite code, join from second browser context, test play/pause/seek/queue sync.
 - [ ] Confirm `/api/admin/overview` returns `403 Forbidden` for ordinary users.

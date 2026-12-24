@@ -50,7 +50,7 @@ export async function GET(request: Request) {
     status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="melosaath-data-export.json"',
+      "Content-Disposition": 'attachment; filename="khidki-data-export.json"',
       "Cache-Control": "no-store",
     },
   });

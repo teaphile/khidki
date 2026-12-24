@@ -118,19 +118,19 @@ export function CallModal({ open, conversationId, peerName, callType, onClose }:
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div className="flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
-        <div className="relative flex aspect-video items-center justify-center bg-[#07090e]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-4">
+      <div className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-2xl">
+        <div className="relative flex min-h-0 flex-1 aspect-video items-center justify-center bg-[#07090e]">
           <video ref={remoteVideoRef} autoPlay playsInline className="h-full w-full object-cover" />
           {connState !== "connected" && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#07090e]/90 text-center p-6">
-              <Avatar name={peerName} size="xl" />
-              <h3 className="mt-4 text-base font-semibold text-white">{peerName}</h3>
-              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#07090e]/90 p-4 text-center sm:p-6">
+              <Avatar name={peerName} size="lg" />
+              <h3 className="mt-3 truncate text-base font-semibold text-white">{peerName}</h3>
+              <p className="mt-1 max-w-xs text-xs text-[var(--text-secondary)]">
                 {connState === "failed_nat"
-                  ? "Direct P2P connection failed (strict NAT/firewall — TURN relay required)."
+                  ? "Direct connection failed (TURN relay needed)."
                   : connState === "calling"
-                    ? "Connecting via WebRTC STUN..."
+                    ? "Calling..."
                     : connState}
               </p>
               {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
@@ -143,17 +143,17 @@ export function CallModal({ open, conversationId, peerName, callType, onClose }:
               autoPlay
               muted
               playsInline
-              className="absolute bottom-3 right-3 h-28 w-40 rounded-xl border border-white/15 object-cover shadow-lg"
+              className="absolute bottom-2.5 right-2.5 h-20 w-28 rounded-xl border border-white/15 object-cover shadow-lg sm:bottom-3 sm:right-3 sm:h-28 sm:w-40"
             />
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 sm:px-5">
           <div className="hidden items-center gap-1.5 text-[11px] text-amber-300 sm:flex">
-            <AlertTriangle className="h-3.5 w-3.5" />
-            Best-effort P2P STUN (peer IP visible without TURN relay)
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+            P2P STUN
           </div>
-          <div className="flex items-center gap-2 mx-auto sm:mx-0">
+          <div className="mx-auto flex items-center gap-2 sm:mx-0">
             <Button
               size="icon"
               variant={micMuted ? "danger" : "secondary"}

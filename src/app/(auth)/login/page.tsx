@@ -7,7 +7,7 @@ import { Loader2, Lock } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/adapters/supabase/client";
 import { getPublicEnv } from "@/lib/env";
 import { loginSchema } from "@/core/validation";
-import { MeloSaathLogo } from "@/components/brand/logo";
+import { KhidkiLogo } from "@/components/brand/logo";
 import { ConfigBanner } from "@/components/config-banner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,13 +26,13 @@ export default function LoginPage() {
 
     const parsed = loginSchema.safeParse({ email, password });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Check your email and password.");
+      setError(parsed.error.issues[0]?.message ?? "Check email and password.");
       return;
     }
 
     const sb = getSupabaseBrowserClient();
     if (!sb) {
-      setError("Supabase is not configured yet. Set the required environment variables first.");
+      setError("Supabase is not configured.");
       return;
     }
 
@@ -43,8 +43,7 @@ export default function LoginPage() {
         password: parsed.data.password,
       });
       if (signInErr) {
-        // Account-enumeration safe error message
-        setError("Invalid email or password. Please try again.");
+        setError("Invalid email or password.");
         return;
       }
       router.push("/home");
@@ -64,24 +63,21 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen atmosphere-bg bg-[var(--bg-canvas)] flex flex-col">
+    <div className="flex min-h-dvh flex-col atmosphere-bg bg-[var(--bg-canvas)]">
       <ConfigBanner />
-      <div className="flex flex-1 items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 p-7 shadow-[var(--shadow-soft)] backdrop-blur-md">
-          <Link href="/" className="inline-block mb-6">
-            <MeloSaathLogo />
+      <div className="safe-bottom flex flex-1 items-center justify-center p-4">
+        <div className="w-full max-w-sm rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]/92 p-6 shadow-[var(--shadow-soft)] backdrop-blur-md sm:p-7">
+          <Link href="/" className="mb-6 inline-block">
+            <KhidkiLogo />
           </Link>
-          <h1 className="text-xl font-semibold tracking-tight text-[var(--text-primary)]">
-            Welcome back
+          <h1 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+            Sign in
           </h1>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Sign in to continue your conversations and SAATHWAVE sessions.
-          </p>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
             <div>
               <label className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]" htmlFor="login-email">
-                Email address
+                Email
               </label>
               <Input
                 id="login-email"
@@ -94,7 +90,7 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <div className="mb-1.5 flex items-center justify-between">
+              <div className="mb-1.5 flex items-center justify-between gap-2">
                 <label className="text-xs font-medium text-[var(--text-secondary)]" htmlFor="login-password">
                   Password
                 </label>
@@ -102,7 +98,7 @@ export default function LoginPage() {
                   href="/forgot-password"
                   className="text-[11px] font-medium text-[var(--accent)] hover:underline"
                 >
-                  Forgot password?
+                  Forgot?
                 </Link>
               </div>
               <Input
@@ -129,7 +125,7 @@ export default function LoginPage() {
           </form>
 
           {env.oauthProviders.length > 0 && (
-            <div className="mt-5 space-y-2 border-t border-[var(--border-subtle)] pt-4">
+            <div className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-4">
               {env.oauthProviders.map((provider) => (
                 <Button
                   key={provider}
@@ -143,10 +139,10 @@ export default function LoginPage() {
             </div>
           )}
 
-          <p className="mt-6 text-center text-xs text-[var(--text-secondary)]">
-            New to MeloSaath?{" "}
+          <p className="mt-5 text-center text-xs text-[var(--text-secondary)]">
+            No account?{" "}
             <Link href="/register" className="font-medium text-[var(--accent)] hover:underline">
-              Create an account
+              Register
             </Link>
           </p>
         </div>

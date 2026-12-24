@@ -24,36 +24,29 @@ export default function SavedItemsPage() {
   }, [userId]);
 
   return (
-    <div className="flex-1 overflow-y-auto atmosphere-bg p-4 sm:p-8">
-      <div className="mx-auto max-w-4xl space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Saved Items</h1>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">Bookmarked messages and notes accessible only to your account.</p>
-        </div>
+    <div className="flex-1 overflow-y-auto atmosphere-bg p-4 sm:p-6 lg:p-8">
+      <div className="mx-auto w-full max-w-4xl space-y-5">
+        <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Saved</h1>
         {loading ? (
-          <p className="py-10 text-center text-xs text-[var(--text-muted)]">Loading bookmarks...</p>
+          <p className="py-10 text-center text-xs text-[var(--text-muted)]">Loading...</p>
         ) : items.length === 0 ? (
           <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-            <EmptyState
-              icon={Bookmark}
-              title="No saved messages yet"
-              description="Hover over any message inside a chat and click the bookmark icon to keep it here."
-            />
+            <EmptyState icon={Bookmark} title="Nothing saved" description="Bookmark messages from any chat." />
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {items.map((item) => (
-              <div key={item.message_id} className="flex items-start justify-between gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold text-[var(--accent)]">
-                    {item.message?.sender?.display_name ?? "Saved message"} · {formatConversationTime(item.created_at)}
+              <div key={item.message_id} className="flex items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-xs font-semibold text-[var(--accent)]">
+                    {item.message?.sender?.display_name ?? "Saved"} · {formatConversationTime(item.created_at)}
                   </div>
-                  <p className="mt-1 text-sm text-[var(--text-primary)]">
+                  <p className="wrap-anywhere mt-1 text-sm text-[var(--text-primary)]">
                     {item.message?.is_encrypted ? "Encrypted message" : item.message?.body || "Attachment"}
                   </p>
                   {item.message?.conversation_id && (
                     <Link href={`/messages/${item.message.conversation_id}`} className="mt-2 inline-block text-[11px] text-[var(--text-muted)] hover:text-[var(--accent)]">
-                      Jump to conversation →
+                      Open chat →
                     </Link>
                   )}
                 </div>
@@ -61,6 +54,7 @@ export default function SavedItemsPage() {
                   <Button
                     size="icon"
                     variant="ghost"
+                    className="shrink-0"
                     onClick={() =>
                       void removeSavedMessage(userId, item.message_id).then(() =>
                         setItems((prev) => prev.filter((x) => x.message_id !== item.message_id))

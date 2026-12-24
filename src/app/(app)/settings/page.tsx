@@ -131,7 +131,7 @@ export default function SettingsPage() {
     if (!userId) return;
     setSaving(true);
     try {
-      const storedFpKey = "melosaath_device_fp";
+      const storedFpKey = "khidki_device_fp";
       let fp = localStorage.getItem(storedFpKey);
       if (!fp) {
         fp = crypto.randomUUID();
@@ -156,7 +156,7 @@ export default function SettingsPage() {
       });
       setSafetyFingerprint(bundle.safetyFingerprint);
       setDevices(await fetchMyDevices(userId));
-      setNotice("Device registered & non-extractable Web Crypto keys generated locally.");
+      setNotice("Device keys saved locally.");
     } catch (err) {
       setNotice(err instanceof Error ? err.message : "Device key setup failed.");
     } finally {
@@ -194,10 +194,7 @@ export default function SettingsPage() {
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Settings & Customization</h1>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Every appearance, privacy, and security setting persists directly to your account.
-            </p>
+            <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Settings</h1>
           </div>
           {notice && <Badge variant="success">{notice}</Badge>}
         </div>
@@ -489,16 +486,16 @@ export default function SettingsPage() {
             </section>
 
             <section className="rounded-2xl border border-amber-500/30 bg-[var(--bg-surface)] p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold">Experimental E2EE Keys</h2>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-semibold">E2EE Device Keys</h2>
                 <Badge variant="warning">Experimental</Badge>
               </div>
               <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                Generates a non-extractable <strong>ECDH P-256 + ECDSA P-256</strong> key pair strictly inside this browser&apos;s IndexedDB. Only public keys are published. Note: Double Ratchet forward secrecy & MLS group ratcheting are <strong>not yet implemented</strong>.
+                Generates local ECDH/ECDSA P-256 keys in IndexedDB. Only public keys are uploaded. Forward secrecy (Double Ratchet / MLS) is not yet enabled.
               </p>
               <Button variant="secondary" size="sm" onClick={() => void handleInitDeviceKey()} disabled={saving}>
                 <KeyRound className="h-3.5 w-3.5" />
-                Register device & generate local keys
+                Generate local keys
               </Button>
               {safetyFingerprint && (
                 <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
@@ -563,9 +560,9 @@ export default function SettingsPage() {
         {tab === "storage" && (
           <div className="space-y-5">
             <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold flex items-center gap-2">
-                  <Database className="h-4 w-4 text-[var(--accent)]" /> Storage Usage & Free-Tier Quota
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="flex items-center gap-2 text-sm font-semibold">
+                  <Database className="h-4 w-4 text-[var(--accent)]" /> Storage
                 </h2>
                 <span className="font-mono text-xs text-[var(--text-secondary)]">
                   {formatBytes(totalUsedBytes)} / {formatBytes(env.maxUserStorageBytes)}
@@ -603,9 +600,9 @@ export default function SettingsPage() {
             </section>
 
             <section className="rounded-2xl border border-red-500/30 bg-[var(--bg-surface)] p-5 space-y-3">
-              <h2 className="text-sm font-semibold text-red-400">Delete Account</h2>
+              <h2 className="text-sm font-semibold text-red-400">Delete account</h2>
               <p className="text-xs text-[var(--text-secondary)]">
-                Permanently deletes your profile, uploads, and session via the server-side admin endpoint. Type <code className="rounded bg-black/30 px-1">DELETE MY ACCOUNT</code> to confirm.
+                Type <code className="rounded bg-black/30 px-1">DELETE MY ACCOUNT</code> to permanently delete your profile and uploads.
               </p>
               <div className="flex flex-wrap gap-2">
                 <Input

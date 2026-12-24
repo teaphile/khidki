@@ -1,10 +1,5 @@
 /**
- * MeloSaath IndexedDB Offline Store
- *
- * Stores:
- * - Conversation drafts
- * - Pending offline outbound message queue (never shown as "delivered" until confirmed)
- * - Non-extractable Web Crypto device key pairs (never plaintext JWK private keys!)
+ * IndexedDB offline store for drafts, outbound queue, and device keys.
  */
 
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
@@ -37,7 +32,7 @@ export interface StoredDeviceKeys {
   createdAt: string;
 }
 
-interface MeloSaathDbSchema extends DBSchema {
+interface KhidkiDbSchema extends DBSchema {
   drafts: {
     key: string;
     value: DraftRecord;
@@ -53,12 +48,12 @@ interface MeloSaathDbSchema extends DBSchema {
   };
 }
 
-let dbPromise: Promise<IDBPDatabase<MeloSaathDbSchema>> | null = null;
+let dbPromise: Promise<IDBPDatabase<KhidkiDbSchema>> | null = null;
 
-function getDb(): Promise<IDBPDatabase<MeloSaathDbSchema>> | null {
+function getDb(): Promise<IDBPDatabase<KhidkiDbSchema>> | null {
   if (typeof window === "undefined" || !("indexedDB" in window)) return null;
   if (!dbPromise) {
-    dbPromise = openDB<MeloSaathDbSchema>("melosaath-offline", 1, {
+    dbPromise = openDB<KhidkiDbSchema>("khidki-offline", 1, {
       upgrade(db) {
         if (!db.objectStoreNames.contains("drafts")) {
           db.createObjectStore("drafts", { keyPath: "conversationId" });

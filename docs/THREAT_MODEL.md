@@ -1,4 +1,4 @@
-# MeloSaath — Threat Model
+# KHIDKI — Threat Model
 
 ## 1. Scope & Assets
 Primary assets requiring protection:
@@ -11,7 +11,7 @@ Primary assets requiring protection:
 
 ## 2. STRIDE Threat Analysis & Mitigations
 
-| Threat / Risk | Category | Impact | Mitigation in MeloSaath |
+| Threat / Risk | Category | Impact | Mitigation in KHIDKI |
 |---|---|---|---|
 | Unauthorized conversation read (IDOR) | Info Disclosure | Critical | RLS enabled on `conversations`, `messages`, `message_receipts`, `message_reactions` requiring `is_conversation_member(conversation_id, auth.uid())`. Server routes validate auth + membership. |
 | Account takeover / credential stuffing | Spoofing | Critical | Delegated to Supabase Auth (bcrypt/argon2 + refresh token rotation). Optional TOTP MFA. Enumeration-safe auth messages. Per-IP/route rate limiting on Next.js API endpoints. |

@@ -3,7 +3,7 @@
 **Status:** Accepted (Phase 1 Experimental Adapter Implemented)
 
 ## Context
-MeloSaath requires strong privacy where message bodies in E2EE-enabled chats and attachments can be encrypted client-side before reaching PostgreSQL/Storage. We must **never** invent a proprietary cipher, casually assemble unaudited cryptographic protocols, or falsely label TLS/server-side encryption as E2EE.
+KHIDKI requires strong privacy where message bodies in E2EE-enabled chats and attachments can be encrypted client-side before reaching PostgreSQL/Storage. We must **never** invent a proprietary cipher, casually assemble unaudited cryptographic protocols, or falsely label TLS/server-side encryption as E2EE.
 
 ## Candidates Evaluated
 
@@ -15,9 +15,9 @@ MeloSaath requires strong privacy where message bodies in E2EE-enabled chats and
 
 ## Exact Implementation (`src/adapters/crypto/web-crypto-adapter.ts`)
 - **Identity & Agreement:** ECDH P-256 + ECDSA P-256 generated via `crypto.subtle.generateKey(..., extractable: false, ...)`.
-- **Key Storage:** Non-extractable `CryptoKey` objects persisted locally in browser IndexedDB (`melosaath-offline/device_keys`). Only public JWKs are uploaded to `public.device_key_bundles`.
+- **Key Storage:** Non-extractable `CryptoKey` objects persisted locally in browser IndexedDB (`khidki-offline/device_keys`). Only public JWKs are uploaded to `public.device_key_bundles`.
 - **Key Derivation:** ECDH shared secret → HKDF (SHA-256) with conversation-scoped salt and protocol info string → AES-256-GCM key.
-- **Message Encryption:** Random 96-bit IV per message, 128-bit authentication tag, and Additional Authenticated Data (AAD) binding: `melosaath-exp-ecdh-p256-v1|<conversation_id>|<sender_id>|<client_message_id>`.
+- **Message Encryption:** Random 96-bit IV per message, 128-bit authentication tag, and Additional Authenticated Data (AAD) binding: `khidki-exp-ecdh-p256-v1|<conversation_id>|<sender_id>|<client_message_id>`.
 - **Attachment Encryption:** AES-256-GCM with random IV and blob AAD binding before private storage upload.
 - **Verification:** Canonical SHA-256 safety fingerprint computed over sorted public JWKs.
 
